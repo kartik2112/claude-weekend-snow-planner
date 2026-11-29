@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-17",
+ "checked": "2026-11-29",
  "holidays": [
   {
    "sat": "2026-11-28",
@@ -100,8 +100,8 @@
     "note": "Daily rates TBD online; 2-day pack $208 and 4-day pack $316 published, no blackouts"
    },
    "rental": {
-    "wk": 65,
-    "conf": "est"
+    "wk": 64,
+    "conf": "pub"
    },
    "lat": 38.188,
    "lon": -119.956,
@@ -113,7 +113,7 @@
     "note": "Adult Beginner Ticket covers the conveyors, Chair 6 and Chair 1. Dodge Ridge lists it but hasn't posted the 26/27 price yet; estimate"
    },
    "sio": false,
-   "open": "2026-12-26",
+   "open": "2026-11-21",
    "close": "2027-04-04",
    "openEst": false,
    "packs": [
@@ -140,23 +140,23 @@
    "site": "https://www.bearvalley.com/",
    "tickets": "https://www.bearvalley.com/",
    "price": {
-    "wk": 139,
+    "wk": 149,
     "hol": 169,
-    "conf": "est",
-    "note": "Last published adult rate $139; peak around $169"
+    "conf": "range",
+    "note": "26/27 adult (23–69) from $149; online pre-purchase not offered. Holiday price not posted, $169 is an estimate"
    },
    "rental": {
     "wk": 65,
-    "conf": "est"
+    "conf": "pub"
    },
    "lat": 38.469,
    "lon": -120.04,
    "elev": 2350,
    "beg": {
-    "wk": 79,
-    "hol": 79,
-    "conf": "est",
-    "note": "Beginner Area Ticket (ages 13+) covers Cub and Super Cub chairs and the Panda Carpet. Last published at $69 off-peak / $79 peak"
+    "wk": 99,
+    "hol": 99,
+    "conf": "pub",
+    "note": "Meadow Day Pass (ages 13–69) $99 covers the Panda Carpet, Cub and Super Cub lifts only"
    },
    "sio": false,
    "open": "2026-11-21",
@@ -202,7 +202,13 @@
    "sio": true,
    "open": "2026-11-21",
    "close": "2027-03-28",
-   "openEst": false
+   "openEst": false,
+   "beg": {
+    "wk": 88,
+    "hol": 88,
+    "conf": "pub",
+    "note": "Carpet Day Pass (ages 13–69) $88 covers the moving carpet only; sold at the resort"
+   }
   },
   {
    "id": "mthigh",
@@ -223,15 +229,15 @@
     "note": "Last published adult 8-hr rate $119"
    },
    "rental": {
-    "wk": 65,
-    "conf": "est"
+    "wk": 59,
+    "conf": "pub"
    },
    "lat": 34.375,
    "lon": -117.69,
    "elev": 2250,
    "begNote": "No beginner-only ticket listed. Beginner access comes with lesson packages",
    "sio": false,
-   "open": "2026-11-27",
+   "open": "2026-11-28",
    "close": "2027-03-28",
    "openEst": false,
    "night": "Wed–Sun nights in peak season, until 10pm (West Resort)"
@@ -271,15 +277,15 @@
    },
    "rental": {
     "wk": 70,
-    "conf": "est"
+    "conf": "pub"
    },
    "lat": 38.799,
    "lon": -120.081,
    "elev": 2290,
    "begNote": "No beginner-only ticket on sale. The Easy Street beginner ticket comes only with lesson packages",
    "sio": false,
-   "open": "2026-12-06",
-   "close": "2027-03-21",
+   "open": "2026-11-25",
+   "close": "2027-04-18",
    "openEst": false
   },
   {
@@ -310,7 +316,7 @@
    "elev": 1890,
    "begNote": "No beginner ticket price published",
    "sio": false,
-   "open": "2026-12-26",
+   "open": "2026-12-11",
    "close": "2027-03-14",
    "openEst": false,
    "twilight": "Twilight hours on some days instead of night skiing (has closed around 5–7pm); check the resort's hours"
@@ -348,7 +354,7 @@
     "note": "The SnoVentures learning area has a free magic carpet. Beginner lift tickets are otherwise sold only with lessons"
    },
    "sio": true,
-   "open": "2026-11-25",
+   "open": "2026-11-21",
    "close": "2027-05-23",
    "openEst": false
   },
@@ -445,10 +451,16 @@
    "elev": 1830,
    "begNote": "Beginner ticket not checked for this resort",
    "sio": true,
-   "open": "2026-11-21",
+   "open": "2026-12-04",
    "close": "2027-07-18",
    "openEst": false,
-   "night": "Fri–Sat nights, 4–9pm, mid-winter"
+   "night": "Fri–Sat nights, 4–9pm, mid-winter",
+   "beg": {
+    "wk": 60,
+    "hol": 60,
+    "conf": "pub",
+    "note": "Summit Pass ($60 adult) covers only the Summit beginner area in Government Camp; buy on arrival"
+   }
   },
   {
    "id": "skibowl",
@@ -477,7 +489,7 @@
    "elev": 1370,
    "begNote": "Beginner ticket not checked for this resort",
    "sio": false,
-   "open": "2026-11-27",
+   "open": "2026-12-11",
    "close": "2027-03-28",
    "openEst": false,
    "night": "Largest night area in the US, 30+ lit runs; nightly to about 10pm"
@@ -498,7 +510,7 @@
     "wk": 105,
     "hol": 115,
     "conf": "est",
-    "note": "Last published adult rate $95"
+    "note": "Dynamic pricing with no set ticket price; 26/27 opening-weekend online price was $85, so weekend figures are estimates"
    },
    "rental": {
     "wk": 63,
@@ -509,7 +521,7 @@
    "elev": 1680,
    "begNote": "Beginner ticket not checked for this resort",
    "sio": false,
-   "open": "2026-12-04",
+   "open": "2026-11-27",
    "close": "2027-04-18",
    "openEst": false,
    "night": "Wed–Sat 4–9pm, late Dec–Feb, plus holiday nights"
@@ -548,10 +560,10 @@
     "wk": 119,
     "hol": 119,
     "conf": "range",
-    "note": "26/27 online only, dynamic: peak days (Fri–Sun and holidays) from $89, never more than $119"
+    "note": "26/27 dynamic, online only: peak days (Fri–Sun and holidays) from $93; $119 upper figure not reconfirmed"
    },
    "rental": {
-    "wk": 54,
+    "wk": 56,
     "conf": "pub"
    },
    "lat": 46.637,
@@ -559,7 +571,7 @@
    "elev": 1520,
    "begNote": "Beginner ticket not checked for this resort",
    "sio": true,
-   "open": "2026-11-27",
+   "open": "2026-12-04",
    "close": "2027-04-25",
    "openEst": false
   },
@@ -573,7 +585,7 @@
    "summit": 2620,
    "vert": 1620,
    "site": "https://www.skijuneau.com/",
-   "tickets": "https://www.skijuneau.com/",
+   "tickets": "https://skieaglecrest.com/lift-tickets/",
    "pa": "https://www.powderalliance.com/resorts-details/eaglecrest-ski-area",
    "price": {
     "wk": 85,
@@ -651,15 +663,15 @@
     "note": "Last published adult rate $84"
    },
    "rental": {
-    "wk": 55,
-    "conf": "est"
+    "wk": 62,
+    "conf": "pub"
    },
    "lat": 43.764,
    "lon": -116.103,
    "elev": 2070,
    "begNote": "Beginner ticket not checked for this resort",
    "sio": true,
-   "open": "2026-11-28",
+   "open": "2026-11-21",
    "close": "2027-03-21",
    "openEst": false,
    "night": "Nightly 4:30–10pm, about 175 lit acres"
@@ -742,7 +754,7 @@
    "elev": 1680,
    "begNote": "Beginner ticket not checked for this resort",
    "sio": false,
-   "open": "2026-11-28",
+   "open": "2026-12-04",
    "close": "2027-04-18",
    "openEst": false
   },
@@ -839,7 +851,7 @@
     "wk": 136,
     "hol": 146,
     "conf": "est",
-    "note": "Last published adult rate $122"
+    "note": "26/27 adult (18–69) from $122, price varies by day; weekend and holiday figures are estimates"
    },
    "rental": {
     "wk": 55,
@@ -882,7 +894,7 @@
    "begNote": "Covered by your Epic Pass",
    "mi": 185,
    "sio": true,
-   "open": "2026-12-04",
+   "open": "2026-11-23",
    "close": "2027-04-11",
    "openEst": false
   },
@@ -914,7 +926,7 @@
    "group": "dest",
    "ord": 1,
    "sio": true,
-   "open": "2026-11-20",
+   "open": "2026-11-27",
    "close": "2027-04-04",
    "openEst": false
   },
@@ -977,7 +989,7 @@
    },
    "begNote": "Covered by your Epic Pass",
    "sio": true,
-   "open": "2026-11-25",
+   "open": "2026-11-28",
    "close": "2027-04-12",
    "openEst": false
   },
@@ -1101,7 +1113,7 @@
    "begNote": "Covered by your Epic Pass",
    "epicLimit": "7d",
    "sio": true,
-   "open": "2026-11-26",
+   "open": "2026-12-05",
    "close": "2027-04-04",
    "openEst": false
   },
@@ -1193,7 +1205,7 @@
    "begNote": "Covered by your Epic Pass",
    "epicLimit": "7d",
    "sio": true,
-   "open": "2026-12-05",
+   "open": "2026-12-04",
    "close": "2027-04-11",
    "openEst": false
   },
@@ -1255,8 +1267,8 @@
    "begNote": "Covered by your Epic Pass",
    "epicLimit": "7d",
    "sio": true,
-   "open": "2026-12-12",
-   "close": "2027-04-11",
+   "open": "2026-12-11",
+   "close": "2027-04-04",
    "openEst": false
   },
   {
@@ -1380,7 +1392,7 @@
    },
    "begNote": "Covered by your Epic Pass",
    "sio": true,
-   "open": "2026-11-21",
+   "open": "2026-11-28",
    "close": "2027-04-25",
    "openEst": false
   },
@@ -1410,7 +1422,7 @@
    },
    "begNote": "Covered by your Epic Pass",
    "sio": true,
-   "open": "2026-11-21",
+   "open": "2026-11-28",
    "close": "2027-04-11",
    "openEst": false
   },
@@ -1440,7 +1452,7 @@
    },
    "begNote": "Covered by your Epic Pass",
    "sio": true,
-   "open": "2026-11-21",
+   "open": "2026-12-04",
    "close": "2027-04-18",
    "openEst": false
   },
@@ -1470,7 +1482,7 @@
    },
    "begNote": "Covered by your Epic Pass",
    "sio": true,
-   "open": "2026-11-21",
+   "open": "2026-12-04",
    "close": "2027-04-04",
    "openEst": false
   },
@@ -1560,7 +1572,7 @@
    },
    "begNote": "Covered by your Epic Pass",
    "sio": false,
-   "open": "2026-12-04",
+   "open": "2026-12-03",
    "close": "2027-04-04",
    "openEst": false
   },
@@ -1714,7 +1726,7 @@
    },
    "begNote": "Covered by your Epic Pass",
    "sio": false,
-   "open": "2026-12-04",
+   "open": "2026-12-05",
    "close": "2027-03-21",
    "openEst": false,
    "night": "Night skiing most nights in season"
@@ -1900,7 +1912,7 @@
    },
    "begNote": "Covered by your Epic Pass",
    "sio": false,
-   "open": "2026-12-04",
+   "open": "2026-11-28",
    "close": "2027-03-21",
    "openEst": false,
    "night": "Night skiing most nights in season"
@@ -1993,7 +2005,7 @@
    },
    "begNote": "Covered by your Epic Pass",
    "sio": false,
-   "open": "2026-12-26",
+   "open": "2026-12-16",
    "close": "2027-03-14",
    "openEst": false,
    "night": "Night skiing most nights in season"
@@ -2055,7 +2067,7 @@
    },
    "begNote": "Covered by your Epic Pass",
    "sio": false,
-   "open": "2026-12-19",
+   "open": "2026-12-16",
    "close": "2027-03-07",
    "openEst": false,
    "night": "Night skiing most nights in season"
@@ -2086,7 +2098,7 @@
    },
    "begNote": "Covered by your Epic Pass",
    "sio": false,
-   "open": "2026-12-12",
+   "open": "2026-12-31",
    "close": "2027-03-07",
    "openEst": false,
    "night": "Night skiing most nights in season"
@@ -2117,7 +2129,7 @@
    },
    "begNote": "Covered by your Epic Pass",
    "sio": false,
-   "open": "2026-12-26",
+   "open": "2026-12-31",
    "close": "2027-03-07",
    "openEst": false,
    "night": "Night skiing most nights in season"
@@ -2211,13 +2223,13 @@
     "note": "Peak ticket $239 for 26/27. On the Ikon Pass"
    },
    "rental": {
-    "wk": 85,
-    "conf": "est"
+    "wk": 71,
+    "conf": "pub"
    },
    "begNote": "No beginner-only ticket checked",
    "ord": 2,
    "sio": true,
-   "open": "2026-11-27",
+   "open": "2026-11-25",
    "close": "2027-05-31",
    "openEst": false,
    "beg": {
@@ -2248,8 +2260,8 @@
     "note": "26/27 window up to $349 ($309 online); weekday ~$219. Ski only — no snowboarding at Deer Valley"
    },
    "rental": {
-    "wk": 100,
-    "conf": "est"
+    "wk": 80,
+    "conf": "pub"
    },
    "begNote": "No beginner-only ticket checked",
    "ord": 3,

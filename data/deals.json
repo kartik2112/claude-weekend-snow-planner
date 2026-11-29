@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-17",
+ "checked": "2026-11-29",
  "deals": [
   {
    "id": "china-online",
@@ -49,7 +49,7 @@
    ],
    "days": 3,
    "total": 799,
-   "blackout": "Any 3 days when beginner lessons run in 26/27; reserve your dates after enrolling. No blackouts listed.",
+   "blackout": "Any 3 days when beginner lessons run in 26/27; no blackout dates. Limited quantities.",
    "expires": null,
    "expiresNote": "No end date posted.",
    "notes": [
@@ -58,7 +58,7 @@
     "Finish all 3 and get a free unrestricted Palisades season pass for the rest of 26/27",
     "Free goggles and a retail discount"
    ],
-   "url": "https://www.palisadestahoe.com/plan-your-visit/snowboard-ski-lessons/lessons/perfect-progression-program"
+   "url": "https://www.palisadestahoe.com/plan-your-visit/snowboard-ski-lessons/camps-clinics-and-seasonal-programs/beginner-progression-pass"
   },
   {
    "id": "sierra-lesson-3pak",
@@ -112,7 +112,7 @@
    ],
    "days": 3,
    "total": 199,
-   "blackout": "Valid any time in 26/27; days don't need to be consecutive. Unclear whether holiday dates (Dec 26–Jan 3, Jan 16–17, Feb 13–14) are excluded.",
+   "blackout": "Valid any time in 26/27; days don't need to be consecutive. Lesson holiday dates are Dec 19–Jan 3, Jan 16–17 and Feb 13–14.",
    "expires": null,
    "expiresNote": "Unused days expire at the end of the 26/27 season.",
    "notes": [
@@ -134,13 +134,156 @@
    "total": 199,
    "blackout": "Online only. Cancellation fees $40 two days out, $60 one day out.",
    "expires": null,
-   "expiresNote": "No end date posted. The page shows no season, so this may still be last season's price.",
+   "expiresNote": "No end date posted. The page shows no season label.",
    "notes": [
-    "2-hour lesson, rental and lift ticket each day; ages 13+",
+    "2-hour lesson, rental and Meadow Day Pass each day; ages 13+, ski or snowboard",
     "Lift access grows from the Easy-Rider carpet to the full mountain by day 3",
     "Covered terrain is on your Cali Pass, but the lessons and rentals are not"
    ],
-   "url": "https://dodgeridge.com/lessons/adult-teen-ski-and-ride-school/"
+   "url": "https://dodgeridge.com/lessons/"
+  },
+  {
+   "id": "china-packs",
+   "title": "2-day and 4-day ticket packs",
+   "provider": "China Peak",
+   "type": "pack",
+   "resorts": [
+    "china"
+   ],
+   "days": 4,
+   "total": 316,
+   "tiers": [
+    [
+     2,
+     208
+    ],
+    [
+     4,
+     316
+    ]
+   ],
+   "blackout": "Valid any day of the 26/27 winter season; no blackout dates listed.",
+   "expires": "2026-11-30",
+   "expiresNote": "Lowest rate through Nov 30, 2026; no later price posted.",
+   "notes": [
+    "$79/day on the 4-day pack, $104/day on the 2-day",
+    "Days don't need to be consecutive"
+   ],
+   "url": "https://www.skichinapeak.com/multi-day-passes"
+  },
+  {
+   "id": "bear-anytime-packs",
+   "title": "Black Friday Anytime 2- and 4-packs",
+   "provider": "Bear Valley",
+   "type": "pack",
+   "resorts": [
+    "bear"
+   ],
+   "days": 4,
+   "total": 316,
+   "tiers": [
+    [
+     2,
+     208
+    ],
+    [
+     4,
+     316
+    ]
+   ],
+   "blackout": "No blackout dates. One ticket per day; unused days expire at the end of 26/27.",
+   "expires": "2026-11-30",
+   "expiresNote": "Black Friday sale Nov 26–30, 2026.",
+   "notes": [
+    "As low as $79/day on the 4-pack",
+    "Packs are non-transferable"
+   ],
+   "url": "https://www.bearvalley.com/deals-discounts"
+  },
+  {
+   "id": "bear-bf-109",
+   "title": "Black Friday $109 lift ticket",
+   "provider": "Bear Valley",
+   "type": "advance",
+   "resorts": [
+    "bear"
+   ],
+   "days": 1,
+   "total": 109,
+   "blackout": "Valid in 26/27; the sale page lists no blackout dates.",
+   "expires": "2026-11-30",
+   "expiresNote": "Black Friday sale Nov 26–30, 2026.",
+   "notes": [
+    "Compare with the $149+ window rate"
+   ],
+   "url": "https://www.bearvalley.com/deals-discounts"
+  },
+  {
+   "id": "dodge-packs",
+   "title": "2-Day and 4-Day Pass",
+   "provider": "Dodge Ridge",
+   "type": "pack",
+   "resorts": [
+    "dodge"
+   ],
+   "days": 4,
+   "total": 316,
+   "tiers": [
+    [
+     2,
+     208
+    ],
+    [
+     4,
+     316
+    ]
+   ],
+   "blackout": "No blackout dates; valid every operating day of the 26/27 winter season.",
+   "expires": null,
+   "expiresNote": "No end date posted.",
+   "notes": [
+    "$79/day on the 4-day pass",
+    "For one person, non-transferable; loads onto one card"
+   ],
+   "url": "https://dodgeridge.com/lift-tickets/"
+  },
+  {
+   "id": "dodge-bf-109",
+   "title": "Black Friday $109 lift ticket",
+   "provider": "Dodge Ridge",
+   "type": "advance",
+   "resorts": [
+    "dodge"
+   ],
+   "days": 1,
+   "total": 109,
+   "blackout": "Each ticket is valid any day of the 26/27 winter season; holidays not mentioned.",
+   "expires": "2026-11-30",
+   "expiresNote": "Online only, Nov 26–30, 2026.",
+   "notes": [
+    "Up to 6 per order",
+    "Fully transferable"
+   ],
+   "url": "https://dodgeridge.com/lift-tickets/"
+  },
+  {
+   "id": "snowbird-flex5",
+   "title": "Flex-5 Pass",
+   "provider": "Snowbird",
+   "type": "flex",
+   "resorts": [
+    "snowbird"
+   ],
+   "days": 5,
+   "total": 679,
+   "blackout": "No blackout dates.",
+   "expires": "2026-12-16",
+   "expiresNote": "Prices valid until Dec 16, 2026. Black Friday $100 off runs through Nov 30; the page doesn't say whether $679 already includes it.",
+   "notes": [
+    "Any 5 days in 26/27, all ages",
+    "Plus 7.45% tax"
+   ],
+   "url": "https://www.snowbird.com/tickets-passes/season-passes/flex-5-pass/"
   }
  ]
 }
