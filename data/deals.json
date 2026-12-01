@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-29",
+ "checked": "2026-11-30",
  "deals": [
   {
    "id": "china-online",
@@ -284,6 +284,75 @@
     "Plus 7.45% tax"
    ],
    "url": "https://www.snowbird.com/tickets-passes/season-passes/flex-5-pass/"
+  },
+  {
+   "id": "sierra-lift-3pak",
+   "title": "Lift Ticket 3-PAK",
+   "provider": "Sierra-at-Tahoe",
+   "type": "pack",
+   "resorts": [
+    "sierra"
+   ],
+   "days": 3,
+   "total": 291,
+   "blackout": "No blackout dates. Any 3 days of the 26/27 winter season.",
+   "expires": null,
+   "expiresNote": "No end date posted.",
+   "notes": [
+    "$97/day for adults 23–64 vs $167–$191 at the window",
+    "One person only; non-transferable and non-refundable",
+    "Weekend parking reservations still required ($25/day, free with 4+ in the car)"
+   ],
+   "url": "https://sierraattahoe.com/lift-tickets/"
+  },
+  {
+   "id": "mammoth-quadpack",
+   "title": "Quad Pack+",
+   "provider": "Mammoth Mountain",
+   "type": "pack",
+   "resorts": [
+    "mammoth"
+   ],
+   "days": 4,
+   "total": 579,
+   "blackout": "No blackout dates. Valid at Mammoth and June Mountain during the 26/27 winter season.",
+   "expires": null,
+   "expiresNote": "No end date posted.",
+   "notes": [
+    "$145/day for adults vs $149–$269 at the window",
+    "30% off reloads once the 4 days are used",
+    "One person only; non-transferable and non-refundable"
+   ],
+   "url": "https://www.mammothmountain.com/plan-your-trip/deals-and-packages/quad-pack-winter"
+  },
+  {
+   "id": "palisades-bf-packs",
+   "title": "Black Friday ticket packs",
+   "provider": "Palisades Tahoe",
+   "type": "pack",
+   "resorts": [
+    "palisades"
+   ],
+   "days": 4,
+   "total": 489,
+   "tiers": [
+    [
+     2,
+     349
+    ],
+    [
+     4,
+     489
+    ]
+   ],
+   "blackout": "Unrestricted packs have no blackout dates. A 4-day Midweek pack is $380 (no Sat/Sun, Dec 28–Jan 1, Feb 15).",
+   "expires": "2026-12-01",
+   "expiresNote": "Black Friday pricing through Dec 1, 2026; no later price posted.",
+   "notes": [
+    "Adult 18–69 prices",
+    "Each pack adds 25% off vouchers for you and 2 transferable 25% off Friends & Family tickets"
+   ],
+   "url": "https://www.palisadestahoe.com/plan-your-visit/deals-and-packages/lift-ticket-deals"
   }
  ]
 }

@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-29",
+ "checked": "2026-11-30",
  "holidays": [
   {
    "sat": "2026-11-28",
@@ -95,9 +95,9 @@
    "tickets": "https://dodgeridge.com/lift-tickets/",
    "price": {
     "wk": 159,
-    "hol": 169,
-    "conf": "est",
-    "note": "Daily rates TBD online; 2-day pack $208 and 4-day pack $316 published, no blackouts"
+    "hol": 159,
+    "conf": "range",
+    "note": "26/27 adult (13–69) daily tickets up to $159 online, priced by date; full price at the window. 2-day pack $208 and 4-day pack $316, no blackouts"
    },
    "rental": {
     "wk": 64,
@@ -338,7 +338,7 @@
     "hol": 246,
     "win": 289,
     "conf": "range",
-    "note": "Advance online $103–$246 by date; window up to $289. 4-day pack $110/day"
+    "note": "Advance online $103–$246 by date; window up to $289. 4-day unrestricted pack $489 ($122/day) in the Black Friday sale through Dec 1"
    },
    "rental": {
     "wk": 89,
@@ -1329,7 +1329,7 @@
    "begNote": "Covered by your Epic Pass",
    "epicLimit": "7d",
    "sio": true,
-   "open": "2026-11-21",
+   "open": "2026-12-05",
    "close": "2027-04-19",
    "openEst": false,
    "night": "Select nights"
@@ -1361,7 +1361,7 @@
    "begNote": "Covered by your Epic Pass",
    "epicLimit": "7d",
    "sio": true,
-   "open": "2026-12-04",
+   "open": "2026-12-11",
    "close": "2027-04-04",
    "openEst": false,
    "night": "Most nights in season"
@@ -1943,7 +1943,7 @@
    },
    "begNote": "Covered by your Epic Pass",
    "sio": false,
-   "open": "2026-12-09",
+   "open": "2026-12-18",
    "close": "2027-03-14",
    "openEst": false,
    "night": "Night skiing most nights in season"
@@ -2160,7 +2160,7 @@
    },
    "begNote": "Covered by your Epic Pass",
    "sio": false,
-   "open": "2026-12-18",
+   "open": "2027-01-02",
    "close": "2027-03-07",
    "openEst": false,
    "night": "Night skiing most nights in season"
