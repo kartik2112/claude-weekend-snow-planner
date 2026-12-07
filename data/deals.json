@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-30",
+ "checked": "2026-12-07",
  "deals": [
   {
    "id": "china-online",
@@ -151,52 +151,53 @@
     "china"
    ],
    "days": 4,
-   "total": 316,
+   "total": 329,
    "tiers": [
     [
      2,
-     208
+     219
     ],
     [
      4,
-     316
+     329
     ]
    ],
    "blackout": "Valid any day of the 26/27 winter season; no blackout dates listed.",
-   "expires": "2026-11-30",
-   "expiresNote": "Lowest rate through Nov 30, 2026; no later price posted.",
+   "expires": null,
+   "expiresNote": "No end date posted. The lower pre-season price ended Nov 30, 2026.",
    "notes": [
-    "$79/day on the 4-day pack, $104/day on the 2-day",
-    "Days don't need to be consecutive"
+    "$82/day on the 4-day pack, $110/day on the 2-day",
+    "Days don't need to be consecutive",
+    "No refunds, upgrades or exchanges"
    ],
    "url": "https://www.skichinapeak.com/multi-day-passes"
   },
   {
    "id": "bear-anytime-packs",
-   "title": "Black Friday Anytime 2- and 4-packs",
+   "title": "Anytime 2- and 4-packs",
    "provider": "Bear Valley",
    "type": "pack",
    "resorts": [
     "bear"
    ],
    "days": 4,
-   "total": 316,
+   "total": 329,
    "tiers": [
     [
      2,
-     208
+     219
     ],
     [
      4,
-     316
+     329
     ]
    ],
    "blackout": "No blackout dates. One ticket per day; unused days expire at the end of 26/27.",
-   "expires": "2026-11-30",
-   "expiresNote": "Black Friday sale Nov 26–30, 2026.",
+   "expires": "2026-12-26",
+   "expiresNote": "Available until Dec 26, 2026.",
    "notes": [
-    "As low as $79/day on the 4-pack",
-    "Packs are non-transferable"
+    "As low as $82.25/day on the 4-pack",
+    "Ages 13+; packs are non-transferable and non-refundable"
    ],
    "url": "https://www.bearvalley.com/deals-discounts"
   },
@@ -227,22 +228,22 @@
     "dodge"
    ],
    "days": 4,
-   "total": 316,
+   "total": 329,
    "tiers": [
     [
      2,
-     208
+     219
     ],
     [
      4,
-     316
+     329
     ]
    ],
    "blackout": "No blackout dates; valid every operating day of the 26/27 winter season.",
    "expires": null,
    "expiresNote": "No end date posted.",
    "notes": [
-    "$79/day on the 4-day pass",
+    "Under $83/day on the 4-day pass",
     "For one person, non-transferable; loads onto one card"
    ],
    "url": "https://dodgeridge.com/lift-tickets/"
@@ -278,7 +279,7 @@
    "total": 679,
    "blackout": "No blackout dates.",
    "expires": "2026-12-16",
-   "expiresNote": "Prices valid until Dec 16, 2026. Black Friday $100 off runs through Nov 30; the page doesn't say whether $679 already includes it.",
+   "expiresNote": "Prices and benefits valid until Dec 16, 2026.",
    "notes": [
     "Any 5 days in 26/27, all ages",
     "Plus 7.45% tax"
@@ -327,32 +328,32 @@
   },
   {
    "id": "palisades-bf-packs",
-   "title": "Black Friday ticket packs",
+   "title": "Unrestricted ticket packs",
    "provider": "Palisades Tahoe",
    "type": "pack",
    "resorts": [
     "palisades"
    ],
    "days": 4,
-   "total": 489,
+   "total": 539,
    "tiers": [
     [
      2,
-     349
+     369
     ],
     [
      4,
-     489
+     539
     ]
    ],
-   "blackout": "Unrestricted packs have no blackout dates. A 4-day Midweek pack is $380 (no Sat/Sun, Dec 28–Jan 1, Feb 15).",
-   "expires": "2026-12-01",
-   "expiresNote": "Black Friday pricing through Dec 1, 2026; no later price posted.",
+   "blackout": "Unrestricted packs have no blackout dates. A 4-day Midweek pack is $390 (no Sat/Sun, Dec 28–Jan 1, Feb 15).",
+   "expires": null,
+   "expiresNote": "No end date posted. Black Friday pricing ended Dec 1, 2026.",
    "notes": [
-    "Adult 18–69 prices",
+    "Adult 18–69 prices; $135/day on the 4-day pack",
     "Each pack adds 25% off vouchers for you and 2 transferable 25% off Friends & Family tickets"
    ],
-   "url": "https://www.palisadestahoe.com/plan-your-visit/deals-and-packages/lift-ticket-deals"
+   "url": "https://shop.palisadestahoe.com/l/winter-lift-tickets/multi-pack-lift-tickets/p/ticketpacks"
   }
  ]
 }

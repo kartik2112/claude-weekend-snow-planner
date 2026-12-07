@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-30",
+ "checked": "2026-12-07",
  "holidays": [
   {
    "sat": "2026-11-28",
@@ -97,7 +97,7 @@
     "wk": 159,
     "hol": 159,
     "conf": "range",
-    "note": "26/27 adult (13–69) daily tickets up to $159 online, priced by date; full price at the window. 2-day pack $208 and 4-day pack $316, no blackouts"
+    "note": "26/27 adult (13–69) daily tickets up to $159 online, priced by date; full price at the window. 2-day pass $219 and 4-day pass $329, no blackouts"
    },
    "rental": {
     "wk": 64,
@@ -223,10 +223,10 @@
    "site": "https://www.mthigh.com/",
    "tickets": "https://www.mthigh.com/",
    "price": {
-    "wk": 119,
-    "hol": 129,
-    "conf": "est",
-    "note": "Last published adult 8-hr rate $119"
+    "wk": 159,
+    "hol": 159,
+    "conf": "range",
+    "note": "26/27 Anytime Flex ticket (8 hours) $99–$159 online, priced by date; up to $20 more at the resort. Weekend and holiday figure uses the top of the online range"
    },
    "rental": {
     "wk": 59,
@@ -338,7 +338,7 @@
     "hol": 246,
     "win": 289,
     "conf": "range",
-    "note": "Advance online $103–$246 by date; window up to $289. 4-day unrestricted pack $489 ($122/day) in the Black Friday sale through Dec 1"
+    "note": "Advance online $103–$246 by date; window up to $289. 4-day unrestricted pack $539 ($135/day), 2-day $369"
    },
    "rental": {
     "wk": 89,
@@ -451,7 +451,7 @@
    "elev": 1830,
    "begNote": "Beginner ticket not checked for this resort",
    "sio": true,
-   "open": "2026-12-04",
+   "open": "2026-12-11",
    "close": "2027-07-18",
    "openEst": false,
    "night": "Fri–Sat nights, 4–9pm, mid-winter",
@@ -571,7 +571,7 @@
    "elev": 1520,
    "begNote": "Beginner ticket not checked for this resort",
    "sio": true,
-   "open": "2026-12-04",
+   "open": "2026-12-11",
    "close": "2027-04-25",
    "openEst": false
   },
@@ -754,7 +754,7 @@
    "elev": 1680,
    "begNote": "Beginner ticket not checked for this resort",
    "sio": false,
-   "open": "2026-12-04",
+   "open": "2026-12-06",
    "close": "2027-04-18",
    "openEst": false
   },
@@ -830,7 +830,7 @@
    "elev": 2130,
    "begNote": "Beginner ticket not checked for this resort",
    "sio": true,
-   "open": "2026-12-04",
+   "open": "2026-12-11",
    "close": "2027-03-21",
    "openEst": false,
    "night": "Evening skiing on select nights"
@@ -894,7 +894,7 @@
    "begNote": "Covered by your Epic Pass",
    "mi": 185,
    "sio": true,
-   "open": "2026-11-23",
+   "open": "2026-12-04",
    "close": "2027-04-11",
    "openEst": false
   },
@@ -1113,7 +1113,7 @@
    "begNote": "Covered by your Epic Pass",
    "epicLimit": "7d",
    "sio": true,
-   "open": "2026-12-05",
+   "open": "2026-12-11",
    "close": "2027-04-04",
    "openEst": false
   },
@@ -1143,7 +1143,7 @@
    },
    "begNote": "Covered by your Epic Pass",
    "sio": false,
-   "open": "2026-12-04",
+   "open": "2026-12-11",
    "close": "2027-04-11",
    "openEst": false,
    "night": "Select nights in peak season, until about 8pm"
@@ -1205,7 +1205,7 @@
    "begNote": "Covered by your Epic Pass",
    "epicLimit": "7d",
    "sio": true,
-   "open": "2026-12-04",
+   "open": "2026-12-12",
    "close": "2027-04-11",
    "openEst": false
   },
@@ -1329,7 +1329,7 @@
    "begNote": "Covered by your Epic Pass",
    "epicLimit": "7d",
    "sio": true,
-   "open": "2026-12-05",
+   "open": "2026-12-11",
    "close": "2027-04-19",
    "openEst": false,
    "night": "Select nights"
@@ -1452,7 +1452,7 @@
    },
    "begNote": "Covered by your Epic Pass",
    "sio": true,
-   "open": "2026-12-04",
+   "open": "2026-12-11",
    "close": "2027-04-18",
    "openEst": false
   },
@@ -1482,7 +1482,7 @@
    },
    "begNote": "Covered by your Epic Pass",
    "sio": true,
-   "open": "2026-12-04",
+   "open": "2026-12-12",
    "close": "2027-04-04",
    "openEst": false
   },
@@ -1512,7 +1512,7 @@
    },
    "begNote": "Covered by your Epic Pass",
    "sio": true,
-   "open": "2026-12-04",
+   "open": "2026-12-12",
    "close": "2027-04-04",
    "openEst": false
   },
@@ -1542,7 +1542,7 @@
    },
    "begNote": "Covered by your Epic Pass",
    "sio": false,
-   "open": "2026-12-02",
+   "open": "2026-12-12",
    "close": "2027-04-04",
    "openEst": false
   },
@@ -1572,7 +1572,7 @@
    },
    "begNote": "Covered by your Epic Pass",
    "sio": false,
-   "open": "2026-12-03",
+   "open": "2026-12-09",
    "close": "2027-04-04",
    "openEst": false
   },
@@ -1664,7 +1664,7 @@
    },
    "begNote": "Covered by your Epic Pass",
    "sio": false,
-   "open": "2026-12-12",
+   "open": "2026-12-19",
    "close": "2027-03-14",
    "openEst": false,
    "night": "Night skiing most nights in season"
@@ -1695,7 +1695,7 @@
    },
    "begNote": "Covered by your Epic Pass",
    "sio": false,
-   "open": "2026-12-12",
+   "open": "2026-12-18",
    "close": "2027-03-14",
    "openEst": false,
    "night": "Night skiing most nights in season"
@@ -1726,7 +1726,7 @@
    },
    "begNote": "Covered by your Epic Pass",
    "sio": false,
-   "open": "2026-12-05",
+   "open": "2026-12-12",
    "close": "2027-03-21",
    "openEst": false,
    "night": "Night skiing most nights in season"
@@ -1788,7 +1788,7 @@
    },
    "begNote": "Covered by your Epic Pass",
    "sio": true,
-   "open": "2026-12-05",
+   "open": "2026-12-11",
    "close": "2027-03-14",
    "openEst": false,
    "night": "Night skiing most nights in season"
@@ -1819,7 +1819,7 @@
    },
    "begNote": "Covered by your Epic Pass",
    "sio": true,
-   "open": "2026-12-12",
+   "open": "2026-12-19",
    "close": "2027-03-14",
    "openEst": false,
    "night": "Night skiing most nights in season"
@@ -1881,7 +1881,7 @@
    },
    "begNote": "Covered by your Epic Pass",
    "sio": false,
-   "open": "2026-12-04",
+   "open": "2026-12-18",
    "close": "2027-03-07",
    "openEst": false,
    "night": "Night skiing most nights in season"
@@ -1974,7 +1974,7 @@
    },
    "begNote": "Covered by your Epic Pass",
    "sio": false,
-   "open": "2026-12-18",
+   "open": "2026-12-26",
    "close": "2027-03-07",
    "openEst": false,
    "night": "Night skiing most nights in season"
@@ -2005,7 +2005,7 @@
    },
    "begNote": "Covered by your Epic Pass",
    "sio": false,
-   "open": "2026-12-16",
+   "open": "2026-12-26",
    "close": "2027-03-14",
    "openEst": false,
    "night": "Night skiing most nights in season"
@@ -2036,7 +2036,7 @@
    },
    "begNote": "Covered by your Epic Pass",
    "sio": false,
-   "open": "2026-12-11",
+   "open": "2026-12-26",
    "close": "2027-03-14",
    "openEst": false,
    "night": "Night skiing most nights in season"
@@ -2067,7 +2067,7 @@
    },
    "begNote": "Covered by your Epic Pass",
    "sio": false,
-   "open": "2026-12-16",
+   "open": "2026-12-30",
    "close": "2027-03-07",
    "openEst": false,
    "night": "Night skiing most nights in season"
@@ -2340,5 +2340,5 @@
    "note": "Unlimited on Epic Pass."
   }
  ],
- "seasonSrc": "OnTheSnow projected opening/closing dates, checked Nov 12, 2026"
+ "seasonSrc": "OnTheSnow projected opening/closing dates, checked Dec 7, 2026"
 }
