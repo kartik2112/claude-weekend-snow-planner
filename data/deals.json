@@ -354,6 +354,26 @@
     "Each pack adds 25% off vouchers for you and 2 transferable 25% off Friends & Family tickets"
    ],
    "url": "https://shop.palisadestahoe.com/l/winter-lift-tickets/multi-pack-lift-tickets/p/ticketpacks"
+  },
+  {
+   "id": "bear-bogo-dec12",
+   "title": "2-for-1 same-day lift tickets",
+   "provider": "Bear Valley",
+   "type": "buddy",
+   "resorts": [
+    "bear"
+   ],
+   "days": 1,
+   "total": null,
+   "pct": "2 for 1",
+   "blackout": "This weekend only: Dec 12 & 13, 2026. Both tickets must be used the same day.",
+   "expires": "2026-12-13",
+   "expiresNote": "Only for Dec 12–13, 2026.",
+   "notes": [
+    "Buy one same-day lift ticket, get one free",
+    "Both tickets must be used the same day"
+   ],
+   "url": "https://www.bearvalley.com/deals-discounts"
   }
  ]
 }
