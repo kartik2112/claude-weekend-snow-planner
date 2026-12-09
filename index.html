@@ -818,14 +818,14 @@ const STANCES=[
 const sgn=v=>v>0?"+"+v:v<0?"−"+Math.abs(v):"0";
 const rgTxt=r=>`${sgn(r[0])}° to ${sgn(r[1])}°`;
 function dialSVG(a,rg,s,lbl){
- const cx=80,cy=54,R=58,rad=d=>d*Math.PI/180;
- const P=(d,r)=>[cx+s*r*Math.sin(rad(d)),cy+r*Math.cos(rad(d))];
+ const cx=80,cy=88,R=58,rad=d=>d*Math.PI/180;
+ const P=(d,r)=>[cx+s*r*Math.sin(rad(d)),cy-r*Math.cos(rad(d))];
  const f=n=>n.toFixed(1);
  const poly=(d0,d1,r)=>{const st=d0<=d1?1:-1,pts=[];for(let d=d0;st>0?d<=d1:d>=d1;d+=st*.5)pts.push(P(d,r).map(f).join(","));pts.push(P(d1,r).map(f).join(","));return pts.join(" ");};
  let t="";
  for(let d=-36;d<=36;d+=3){const mj=d%6===0;const[x1,y1]=P(d,R),[x2,y2]=P(d,R-(mj?9:5));t+=`<line class="tk${mj?" mj":""}" x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}"/>`;}
  [-24,-12,0,12,24].forEach(d=>{const[x,y]=P(d,d%24?R+19:R+9);t+=`<text class="tl${d===0?" z":""}" x="${f(x)}" y="${f(y)}">${sgn(d)}</text>`;});
- const [zx1,zy1]=P(0,R),[zx2,zy2]=[cx,cy-R];
+ const [zx1,zy1]=P(0,R),[zx2,zy2]=[cx,cy+R];
  const nose=s>0?`<text class="nose" x="${cx+R+14}" y="10" text-anchor="end">NOSE ›</text>`:`<text class="nose" x="${cx-R-14}" y="10">‹ NOSE</text>`;
  return`<svg class="dial" viewBox="0 0 160 142" role="img" aria-label="${lbl}: ${sgn(a)} degrees; typical range ${rgTxt(rg)}">
   <circle class="rim" cx="${cx}" cy="${cy}" r="${R}"/>
@@ -833,31 +833,31 @@ function dialSVG(a,rg,s,lbl){
   <line class="zl" x1="${f(zx1)}" y1="${f(zy1)}" x2="${zx2}" y2="${zy2}"/>
   ${t}
   ${a!==0?`<polyline class="arc ${a>0?"pos":"neg"}" points="${poly(0,a,R-16)}"/>`:""}
-  <g transform="translate(${cx},${cy}) rotate(${-s*a})"><rect class="boot" x="-11" y="-40" width="22" height="80" rx="11"/><circle class="toe" cx="0" cy="31" r="6"/></g>
+  <g transform="translate(${cx},${cy}) rotate(${s*a})"><rect class="boot" x="-11" y="-40" width="22" height="80" rx="11"/><circle class="toe" cx="0" cy="-31" r="6"/></g>
   ${nose}</svg>`;}
 function boardSVG(st,s){
  const k=1.85,cx=160,cy=50,half=(56+st.w*2.5)/2*k,shift=-s*st.sb*k;
  const fx=cx+s*half+shift,bx=cx-s*half+shift;
- const boot=(x,a,cl)=>`<g transform="translate(${x.toFixed(1)},${cy}) rotate(${-s*a})"><rect class="bb" x="-10" y="-28" width="20" height="56" rx="10"/><circle class="toe" cx="0" cy="21" r="5"/></g>`;
+ const boot=(x,a,cl)=>`<g transform="translate(${x.toFixed(1)},${cy}) rotate(${s*a})"><rect class="bb" x="-10" y="-28" width="20" height="56" rx="10"/><circle class="toe" cx="0" cy="-21" r="5"/></g>`;
  return`<svg viewBox="0 0 320 100" role="img" aria-label="Top view of a 160 cm board with the ${st.name} stance">
   <rect class="deck" x="12" y="${cy-23}" width="296" height="46" rx="23"/>
   <line class="ctr" x1="${cx}" y1="${cy-23}" x2="${cx}" y2="${cy+23}"/>
   ${boot(bx,st.b)}${boot(fx,st.f)}
-  <text class="fb" x="${fx.toFixed(1)}" y="12">FRONT</text><text class="fb" x="${bx.toFixed(1)}" y="12">BACK</text>
-  <text class="lbl" x="${s>0?306:14}" y="96" text-anchor="${s>0?"end":"start"}">${s>0?"NOSE ›":"‹ NOSE"}</text>
-  <text class="lbl" x="${cx}" y="96" text-anchor="middle">TOE EDGE</text></svg>`;}
+  <text class="fb" x="${fx.toFixed(1)}" y="95">FRONT</text><text class="fb" x="${bx.toFixed(1)}" y="95">BACK</text>
+  <text class="lbl" x="${s>0?306:14}" y="12" text-anchor="${s>0?"end":"start"}">${s>0?"NOSE ›":"‹ NOSE"}</text>
+  <text class="lbl" x="${cx}" y="12" text-anchor="middle">TOE EDGE</text></svg>`;}
 function renderStance(){
- const s=S.goofy?-1:1;
+ const s=S.goofy?1:-1;
  const wTxt=w=>w>0?"About 1 notch (≈2.5 cm) wider than your board's reference stance":w<0?"About 1 notch (≈2.5 cm) narrower than reference":"Your board's reference stance";
  const card=st=>`<article class="setup" id="st-${st.id}">
   <header><div><span class="stag">${st.tag}</span><h3>${st.name}</h3></div><span class="sang">${sgn(st.f)}° / ${sgn(st.b)}°</span></header>
-  <div class="dials">${[["Front foot",st.f,st.fr],["Back foot",st.b,st.br]].map(([l,a,r])=>`<div class="dialc"><span class="dl">${l}</span>${dialSVG(a,r,s,l)}<span class="dv ${a>0?"pos":a<0?"neg":"zero"}">${sgn(a)}°</span><span class="drg">Fine-tune ${rgTxt(r)}</span></div>`).join("")}</div>
+  <div class="dials">${(S.goofy?[["Back foot · left",st.b,st.br],["Front foot · right",st.f,st.fr]]:[["Front foot · left",st.f,st.fr],["Back foot · right",st.b,st.br]]).map(([l,a,r])=>`<div class="dialc"><span class="dl">${l}</span>${dialSVG(a,r,s,l)}<span class="dv ${a>0?"pos":a<0?"neg":"zero"}">${sgn(a)}°</span><span class="drg">Fine-tune ${rgTxt(r)}</span></div>`).join("")}</div>
   <div class="bview">${boardSVG(st,s)}</div>
   <dl class="sfacts"><dt>Feel</dt><dd>${st.feel}</dd><dt>Use for</dt><dd>${st.use}</dd><dt>Trade-off</dt><dd>${st.trade}</dd><dt>Width</dt><dd>${wTxt(st.w)}${st.sb?`; set both bindings back 2–5 cm toward the tail`:""}.</dd></dl>
   <div class="ssrc">Based on ${st.src.map(k=>`<a href="${SRC[k][1]}" target="_blank" rel="noopener">${SRC[k][0].split(":")[0]}</a>`).join(", ")}</div></article>`;
  $("#stancewrap").innerHTML=`<div class="card stop"><div>
    <h2>Stance setups</h2>
-   <p class="lede">Binding angles for a 160 cm board, by what you want to do. Each card shows the front and back binding as a dial seen from above: the boot points across the board, and the yellow dot marks your toes.</p>
+   <p class="lede">Binding angles for a 160 cm board, by what you want to do. Each card shows both bindings as dials, drawn as you'd see them standing on the board looking down: toes point up, the yellow dot marks your toes, and each foot sits on its own side.</p>
    <div class="row1"><div class="seg" role="group" aria-label="Which foot is in front" id="footSeg"><button type="button" data-goofy="0" aria-pressed="${!S.goofy}">Regular (left foot forward)</button><button type="button" data-goofy="1" aria-pressed="${!!S.goofy}">Goofy (right foot forward)</button></div></div>
    <div class="skey"><span><i style="background:var(--accent)"></i>Positive: toes turned toward the nose</span><span><i style="background:var(--holiday)"></i>Negative: toes turned toward the tail</span><span><i style="background:var(--sun);opacity:.55"></i>Range the guides recommend</span><span><i style="border:1px dashed var(--faint);height:0;width:14px"></i>0°, straight across</span></div>
   </div><div>
