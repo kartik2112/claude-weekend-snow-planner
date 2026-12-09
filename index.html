@@ -328,6 +328,54 @@ table.be th:first-child,table.be td:first-child{text-align:left}
 table.be td{text-align:right;padding:7px 6px;border-bottom:1px solid var(--line)}
 .calc-note{font-size:11.5px;color:var(--muted);margin:10px 0 0;max-width:80ch}
 @media (max-width:900px){.calcwrap{grid-template-columns:1fr}}
+/* stance setups */
+.stancewrap{display:flex;flex-direction:column;gap:12px}
+.stop{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px}
+@media (max-width:900px){.stop{grid-template-columns:1fr}}
+.stop .row1{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:10px}
+.skey{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted)}
+.skey span{display:inline-flex;align-items:center;gap:6px}
+.skey i{display:inline-block;width:14px;height:6px;border-radius:3px}
+.tips{margin:0;padding-left:18px;font-size:12.5px;display:flex;flex-direction:column;gap:5px}
+.tips b{font-weight:700}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px;align-items:start}
+.setup{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow)}
+.setup header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.setup h3{margin:3px 0 0;font-family:var(--display);font-size:22px;font-weight:700;line-height:1.05}
+.stag{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:5px;padding:1px 6px;background:var(--accent-soft);color:var(--accent)}
+.sang{font-family:var(--display);font-size:22px;font-weight:600;white-space:nowrap;color:var(--muted)}
+.dials{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dialc{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--well);border:1px solid var(--line);border-radius:12px;padding:8px 6px 9px;min-width:0}
+.dialc .dl{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);font-weight:800}
+.dialc .dv{font-family:var(--display);font-size:32px;font-weight:600;line-height:1}
+.dv.pos{color:var(--accent)}.dv.neg{color:var(--holiday)}.dv.zero{color:var(--ink)}
+.dialc .drg{font-size:11px;color:var(--muted);text-align:center}
+svg.dial{width:100%;max-width:170px;height:auto;display:block}
+.dial .rim{fill:var(--panel);stroke:var(--line);stroke-width:1.5}
+.dial .tk{stroke:var(--faint);stroke-width:1}
+.dial .tk.mj{stroke:var(--muted);stroke-width:1.6}
+.dial .tl{fill:var(--muted);font:700 10px var(--body);text-anchor:middle;dominant-baseline:middle}
+.dial .tl.z{fill:var(--ink)}
+.dial .band{fill:none;stroke:var(--sun);stroke-opacity:.45;stroke-width:9;stroke-linecap:round}
+.dial .zl{stroke:var(--faint);stroke-dasharray:3 3;stroke-width:1}
+.dial .arc{fill:none;stroke-width:3;stroke-linecap:round}
+.dial .arc.pos,.bview .bt.pos{stroke:var(--accent)}.dial .arc.neg,.bview .bt.neg{stroke:var(--holiday)}
+.dial .boot{fill:var(--ink);opacity:.88}
+.dial .toe{fill:var(--sun)}
+.dial .nose,.bview .lbl{fill:var(--faint);font:800 8px var(--body);letter-spacing:.08em}
+.bview svg{width:100%;height:auto;display:block}
+.bview .deck{fill:var(--snow-soft);stroke:var(--snow);stroke-width:1.5}
+.bview .ctr{stroke:var(--snow);stroke-dasharray:3 3;opacity:.6}
+.bview .bb{fill:var(--ink);opacity:.85}
+.bview .toe{fill:var(--sun)}
+.bview .fb{fill:var(--muted);font:800 10px var(--body);text-anchor:middle}
+.sfacts{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:0;font-size:12.5px}
+.sfacts dt{color:var(--faint);font-weight:800;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding-top:2px}
+.sfacts dd{margin:0}
+.ssrc{font-size:11px;color:var(--muted)}
+.ssrc a{color:var(--accent);text-decoration:none;font-weight:700}
+.srclist{margin:0;padding-left:18px;font-size:12.5px;columns:2 260px}
+.srclist a{color:var(--accent);font-weight:600}
 .disc{margin:-6px 2px -4px;font-size:11px;color:var(--faint);line-height:1.45}
 .disc b{color:var(--muted);font-weight:700}
 .notes{font-size:12px;color:var(--muted);max-width:115ch;display:flex;flex-direction:column;gap:5px;padding:0 2px}
@@ -400,6 +448,7 @@ table.be td{text-align:right;padding:7px 6px;border-bottom:1px solid var(--line)
       <button type="button" data-view="map">Map</button>
       <button type="button" data-view="deals">Deals</button>
       <button type="button" data-view="calc">Pass value</button>
+      <button type="button" data-view="stance">Stance setup</button>
     </div>
     <div class="seg" role="group" aria-label="Days to show" id="modeSeg">
       <button type="button" data-mode="sat" id="m-sat">Saturdays</button>
@@ -440,6 +489,7 @@ table.be td{text-align:right;padding:7px 6px;border-bottom:1px solid var(--line)
   <p class="disc" id="disc"></p>
   <section class="dealswrap" id="dealswrap" hidden aria-label="Pass and ticket deals"></section>
   <section class="calcwrap" id="calcwrap" hidden aria-label="Cali Pass break-even calculator"></section>
+  <section class="stancewrap" id="stancewrap" hidden aria-label="Snowboard stance setups"></section>
   <div class="mapwrap" id="mapwrap" hidden>
     <form class="routebar" id="routeForm" autocomplete="on">
       <label for="startAddr" class="ctl-label">Start</label>
@@ -669,8 +719,9 @@ function render(){
  wrap.innerHTML=h;wrap.scrollLeft=sx;wrap.scrollTop=sy;
  renderSummary();save();ensureForecast();
  document.querySelectorAll("#viewSeg button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===S.view)));
- const side=S.view==="calc"||S.view==="deals";
- $("#gridwrap").hidden=S.view!=="grid";$("#mapwrap").hidden=S.view!=="map";$("#calcwrap").hidden=S.view!=="calc";$("#dealswrap").hidden=S.view!=="deals";
+ const side=S.view==="calc"||S.view==="deals"||S.view==="stance";
+ $("#gridwrap").hidden=S.view!=="grid";$("#mapwrap").hidden=S.view!=="map";$("#calcwrap").hidden=S.view!=="calc";$("#dealswrap").hidden=S.view!=="deals";$("#stancewrap").hidden=S.view!=="stance";
+ if(S.view==="stance")renderStance();
  $("#summary").hidden=side;$("#disc").hidden=side;document.querySelector(".controls").classList.toggle("calc-mode",side);$("#legend").hidden=side;$("#notes").hidden=side;
  if(S.view==="deals")renderDeals();
  if(S.view==="map")renderMap();
@@ -727,6 +778,99 @@ function renderDeals(){
    ${ending.length?`<p class="dalert">⏳ ${ending.map(x=>`<b>${x.title}</b> (${x.provider}) ${daysLeft(x.expires)===0?"ends today":"ends in "+daysLeft(x.expires)+" day"+(daysLeft(x.expires)>1?"s":"")}`).join(" · ")}</p>`:""}
    <p class="calc-note" style="margin:0">Adult prices as fetched on ${fmtD(D.checked)}. Sorted by favorites, then soonest deadline, then price per day. Confirm on the seller's site before buying.</p></div>
   <div class="dgrid">${list.length?list.map(dealHTML).join(""):'<div class="card muted">No deals match these filters.</div>'}</div>`;
+}
+/* ---------- stance setups ---------- */
+/* Angles from Jones, Snowboarding Profiles, evo, REI, Tactics, Red Bull and Burton guides (Dec 2026). f/b = front/back foot degrees; fr/br = range those guides give; w = stance width in notches vs the board's reference; sb = setback in cm. */
+const SRC={
+ burton:["Burton: Snowboard Stance Angles Explained","https://www.burton.com/en-us/blogs/the-burton-blog/snowboard-stance-angles"],
+ jones:["Jones: Find your stance","https://www.jonessnowboards.com/content/216-find-your-stance"],
+ sbp:["Snowboarding Profiles: What binding angles should I use?","https://snowboardingprofiles.com/what-snowboard-binding-angles-should-i-use"],
+ evo:["evo: How to set up snowboard bindings","https://www.evo.com/guides/how-to-set-up-snowboard-bindings"],
+ rei:["REI: Installing snowboard bindings","https://www.rei.com/learn/expert-advice/installing-snowboard-bindings.html"],
+ tactics:["Tactics: How to set up a snowboard","https://www.tactics.com/info/how-to-set-up-a-snowboard"],
+ redbull:["Red Bull: Snowboard stance setup guide","https://redbull.com/us-en/snowboard-stance-setup-guide"],
+ chasers:["The Snow Chasers: How to set up your snowboard stance","https://thesnowchasers.squarespace.com/blog/how-to-set-up-your-snowboard-stance"]};
+const STANCES=[
+ {id:"allmtn",name:"All-mountain",tag:"Everyday",f:15,b:-6,fr:[12,18],br:[-9,0],w:0,sb:0,
+  feel:"Balanced. A slight duck lets you ride either way and still turn cleanly on groomers.",
+  use:"Mixed resort days: groomers, side hits, a little switch.",
+  trade:"Not as locked-in at high speed as a forward stance.",src:["evo","rei","tactics","redbull","sbp"]},
+ {id:"speed",name:"Fast runs & freeride",tag:"Speed",f:21,b:6,fr:[18,24],br:[0,9],w:0,sb:0,
+  feel:"Both feet point toward the nose, so hips and shoulders face downhill. The board tracks straight and holds an edge at speed.",
+  use:"Bombing groomers, long fast runs, steeper freeride lines.",
+  trade:"Riding switch and landing backwards get harder.",src:["jones","sbp","chasers"]},
+ {id:"carve",name:"Carving",tag:"Deep carves",f:24,b:12,fr:[24,30],br:[9,15],w:-1,sb:0,
+  feel:"The most forward setup. Both knees drive toward the nose, giving the most power on toe- and heel-side edges for deep, clean turns.",
+  use:"Laid-out carves on firm corduroy.",
+  trade:"Switch riding and tricks feel awkward.",src:["jones","evo","burton","redbull"]},
+ {id:"park",name:"Park & jumps",tag:"Duck",f:15,b:-15,fr:[12,18],br:[-15,-9],w:1,sb:0,
+  feel:"Mirrored duck: feet splay out so you stay centered over the board. Takeoffs and landings feel the same riding forward or switch.",
+  use:"Jumps, rails, boxes, spins and riding switch.",
+  trade:"Less carving power. Tactics advises not going past −15° on the back foot; it strains the knee.",src:["sbp","tactics","jones","burton","redbull"]},
+ {id:"pow",name:"Powder",tag:"Float",f:18,b:3,fr:[15,24],br:[0,9],w:0,sb:3,
+  feel:"Forward stance, set back toward the tail so the nose floats up and your back leg doesn't burn.",
+  use:"Fresh-snow days and tree runs.",
+  trade:"Slide the bindings back to center for groomers and park.",src:["jones","burton","sbp"]},
+ {id:"learn",name:"Learning",tag:"Beginner",f:15,b:0,fr:[15,18],br:[-6,3],w:0,sb:0,
+  feel:"Calm and forgiving. Turns start easily from the front foot and the board stays predictable at slow speeds.",
+  use:"First days, lessons, green and easy blue runs.",
+  trade:"Switch feels awkward. Move to all-mountain once you link turns.",src:["jones","rei","sbp"]}];
+const sgn=v=>v>0?"+"+v:v<0?"−"+Math.abs(v):"0";
+const rgTxt=r=>`${sgn(r[0])}° to ${sgn(r[1])}°`;
+function dialSVG(a,rg,s,lbl){
+ const cx=80,cy=54,R=58,rad=d=>d*Math.PI/180;
+ const P=(d,r)=>[cx+s*r*Math.sin(rad(d)),cy+r*Math.cos(rad(d))];
+ const f=n=>n.toFixed(1);
+ const poly=(d0,d1,r)=>{const st=d0<=d1?1:-1,pts=[];for(let d=d0;st>0?d<=d1:d>=d1;d+=st*.5)pts.push(P(d,r).map(f).join(","));pts.push(P(d1,r).map(f).join(","));return pts.join(" ");};
+ let t="";
+ for(let d=-36;d<=36;d+=3){const mj=d%6===0;const[x1,y1]=P(d,R),[x2,y2]=P(d,R-(mj?9:5));t+=`<line class="tk${mj?" mj":""}" x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}"/>`;}
+ [-24,-12,0,12,24].forEach(d=>{const[x,y]=P(d,d%24?R+19:R+9);t+=`<text class="tl${d===0?" z":""}" x="${f(x)}" y="${f(y)}">${sgn(d)}</text>`;});
+ const [zx1,zy1]=P(0,R),[zx2,zy2]=[cx,cy-R];
+ const nose=s>0?`<text class="nose" x="${cx+R+14}" y="10" text-anchor="end">NOSE ›</text>`:`<text class="nose" x="${cx-R-14}" y="10">‹ NOSE</text>`;
+ return`<svg class="dial" viewBox="0 0 160 142" role="img" aria-label="${lbl}: ${sgn(a)} degrees; typical range ${rgTxt(rg)}">
+  <circle class="rim" cx="${cx}" cy="${cy}" r="${R}"/>
+  <polyline class="band" points="${poly(rg[0],rg[1],R-4)}"/>
+  <line class="zl" x1="${f(zx1)}" y1="${f(zy1)}" x2="${zx2}" y2="${zy2}"/>
+  ${t}
+  ${a!==0?`<polyline class="arc ${a>0?"pos":"neg"}" points="${poly(0,a,R-16)}"/>`:""}
+  <g transform="translate(${cx},${cy}) rotate(${-s*a})"><rect class="boot" x="-11" y="-40" width="22" height="80" rx="11"/><circle class="toe" cx="0" cy="31" r="6"/></g>
+  ${nose}</svg>`;}
+function boardSVG(st,s){
+ const k=1.85,cx=160,cy=50,half=(56+st.w*2.5)/2*k,shift=-s*st.sb*k;
+ const fx=cx+s*half+shift,bx=cx-s*half+shift;
+ const boot=(x,a,cl)=>`<g transform="translate(${x.toFixed(1)},${cy}) rotate(${-s*a})"><rect class="bb" x="-10" y="-28" width="20" height="56" rx="10"/><circle class="toe" cx="0" cy="21" r="5"/></g>`;
+ return`<svg viewBox="0 0 320 100" role="img" aria-label="Top view of a 160 cm board with the ${st.name} stance">
+  <rect class="deck" x="12" y="${cy-23}" width="296" height="46" rx="23"/>
+  <line class="ctr" x1="${cx}" y1="${cy-23}" x2="${cx}" y2="${cy+23}"/>
+  ${boot(bx,st.b)}${boot(fx,st.f)}
+  <text class="fb" x="${fx.toFixed(1)}" y="12">FRONT</text><text class="fb" x="${bx.toFixed(1)}" y="12">BACK</text>
+  <text class="lbl" x="${s>0?306:14}" y="96" text-anchor="${s>0?"end":"start"}">${s>0?"NOSE ›":"‹ NOSE"}</text>
+  <text class="lbl" x="${cx}" y="96" text-anchor="middle">TOE EDGE</text></svg>`;}
+function renderStance(){
+ const s=S.goofy?-1:1;
+ const wTxt=w=>w>0?"About 1 notch (≈2.5 cm) wider than your board's reference stance":w<0?"About 1 notch (≈2.5 cm) narrower than reference":"Your board's reference stance";
+ const card=st=>`<article class="setup" id="st-${st.id}">
+  <header><div><span class="stag">${st.tag}</span><h3>${st.name}</h3></div><span class="sang">${sgn(st.f)}° / ${sgn(st.b)}°</span></header>
+  <div class="dials">${[["Front foot",st.f,st.fr],["Back foot",st.b,st.br]].map(([l,a,r])=>`<div class="dialc"><span class="dl">${l}</span>${dialSVG(a,r,s,l)}<span class="dv ${a>0?"pos":a<0?"neg":"zero"}">${sgn(a)}°</span><span class="drg">Fine-tune ${rgTxt(r)}</span></div>`).join("")}</div>
+  <div class="bview">${boardSVG(st,s)}</div>
+  <dl class="sfacts"><dt>Feel</dt><dd>${st.feel}</dd><dt>Use for</dt><dd>${st.use}</dd><dt>Trade-off</dt><dd>${st.trade}</dd><dt>Width</dt><dd>${wTxt(st.w)}${st.sb?`; set both bindings back 2–5 cm toward the tail`:""}.</dd></dl>
+  <div class="ssrc">Based on ${st.src.map(k=>`<a href="${SRC[k][1]}" target="_blank" rel="noopener">${SRC[k][0].split(":")[0]}</a>`).join(", ")}</div></article>`;
+ $("#stancewrap").innerHTML=`<div class="card stop"><div>
+   <h2>Stance setups</h2>
+   <p class="lede">Binding angles for a 160 cm board, by what you want to do. Each card shows the front and back binding as a dial seen from above: the boot points across the board, and the yellow dot marks your toes.</p>
+   <div class="row1"><div class="seg" role="group" aria-label="Which foot is in front" id="footSeg"><button type="button" data-goofy="0" aria-pressed="${!S.goofy}">Regular (left foot forward)</button><button type="button" data-goofy="1" aria-pressed="${!!S.goofy}">Goofy (right foot forward)</button></div></div>
+   <div class="skey"><span><i style="background:var(--accent)"></i>Positive: toes turned toward the nose</span><span><i style="background:var(--holiday)"></i>Negative: toes turned toward the tail</span><span><i style="background:var(--sun);opacity:.55"></i>Range the guides recommend</span><span><i style="border:1px dashed var(--faint);height:0;width:14px"></i>0°, straight across</span></div>
+  </div><div>
+   <h2>How angles change the ride</h2>
+   <ul class="tips">
+    <li><b>Front foot:</b> almost always positive, +12° to +24°. More angle turns your body downhill and starts turns sooner.</li>
+    <li><b>Back foot positive ("posi-posi"):</b> more carving power and stability at speed, but switch gets hard.</li>
+    <li><b>Back foot negative ("duck"):</b> easier switch riding and landings, the usual park setup. Most guides stop at −15°.</li>
+    <li><b>Steps:</b> binding discs click in 3° steps, so 0, 6, 12 and 18 are every other notch. Change one foot by one or two notches, then ride a few runs.</li>
+    <li><b>Width:</b> start at the reference stance printed between your board's inserts. Most riders stay within about 2 cm of it: a bit wider for park landings, a bit narrower for quicker carves.</li>
+   </ul></div></div>
+  <div class="sgrid">${STANCES.map(card).join("")}</div>
+  <div class="card"><h2>Sources</h2><p class="lede">Where the guides disagree, the dial shows a common middle value and the shaded band shows their range. Your own comfort, especially in the knees, comes first.</p><ul class="srclist">${Object.values(SRC).map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join("")}</ul></div>`;
 }
 /* ---------- pass calculator ---------- */
 const CALC_DEF={pass:629,tax:0,packs:true,perWk:2,price:{},days:{dodge:10,bear:2,china:0,mthigh:0},pa:{sierra:0,shasta:0}};
@@ -967,6 +1111,7 @@ document.addEventListener("click",e=>{
  const dt=e.target.closest("[data-dtype]");if(dt){S.dealType=dt.dataset.dtype;save();renderDeals();return;}
  const dtg=e.target.closest("[data-dtoggle]");if(dtg){const k=dtg.dataset.dtoggle;S[k]=!S[k];save();renderDeals();return;}
  const gd=e.target.closest("[data-gotodeals]");if(gd){e.preventDefault();S.dealRes=[gd.dataset.gotodeals];S.dealType="all";S.view="deals";closeDrawer();render();window.scrollTo(0,0);return;}
+ const gf=e.target.closest("[data-goofy]");if(gf){S.goofy=gf.dataset.goofy==="1";save();renderStance();return;}
  const vw=e.target.closest("#viewSeg button");if(vw){S.view=vw.dataset.view;render();return;}
  const m=e.target.closest("#modeSeg button");if(m){S.mode=m.dataset.mode;render();return;}
  const u=e.target.closest("#unitSeg button");if(u){S.unit=u.dataset.u;render();return;}
