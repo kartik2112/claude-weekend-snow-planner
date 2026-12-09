@@ -791,6 +791,10 @@ const SRC={
  redbull:["Red Bull: Snowboard stance setup guide","https://redbull.com/us-en/snowboard-stance-setup-guide"],
  chasers:["The Snow Chasers: How to set up your snowboard stance","https://thesnowchasers.squarespace.com/blog/how-to-set-up-your-snowboard-stance"]};
 const STANCES=[
+ {id:"learn",name:"Learning",tag:"Beginner",f:15,b:0,fr:[15,18],br:[-6,3],w:0,sb:0,
+  feel:"Calm and forgiving. Turns start easily from the front foot and the board stays predictable at slow speeds.",
+  use:"First days, lessons, green and easy blue runs.",
+  trade:"Switch feels awkward. Move to all-mountain once you link turns.",src:["jones","rei","sbp"]},
  {id:"allmtn",name:"All-mountain",tag:"Everyday",f:15,b:-6,fr:[12,18],br:[-9,0],w:0,sb:0,
   feel:"Balanced. A slight duck lets you ride either way and still turn cleanly on groomers.",
   use:"Mixed resort days: groomers, side hits, a little switch.",
@@ -810,11 +814,7 @@ const STANCES=[
  {id:"pow",name:"Powder",tag:"Float",f:18,b:3,fr:[15,24],br:[0,9],w:0,sb:3,
   feel:"Forward stance, set back toward the tail so the nose floats up and your back leg doesn't burn.",
   use:"Fresh-snow days and tree runs.",
-  trade:"Slide the bindings back to center for groomers and park.",src:["jones","burton","sbp"]},
- {id:"learn",name:"Learning",tag:"Beginner",f:15,b:0,fr:[15,18],br:[-6,3],w:0,sb:0,
-  feel:"Calm and forgiving. Turns start easily from the front foot and the board stays predictable at slow speeds.",
-  use:"First days, lessons, green and easy blue runs.",
-  trade:"Switch feels awkward. Move to all-mountain once you link turns.",src:["jones","rei","sbp"]}];
+  trade:"Slide the bindings back to center for groomers and park.",src:["jones","burton","sbp"]}];
 const sgn=v=>v>0?"+"+v:v<0?"−"+Math.abs(v):"0";
 const rgTxt=r=>`${sgn(r[0])}° to ${sgn(r[1])}°`;
 function dialSVG(a,rg,s,lbl){
