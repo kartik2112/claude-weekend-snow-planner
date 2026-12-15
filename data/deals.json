@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-07",
+ "checked": "2026-12-14",
  "deals": [
   {
    "id": "china-online",
@@ -56,7 +56,8 @@
     "3 group lessons with lift access and rentals each day; ski or snowboard",
     "First-timers only, ages 13+",
     "Finish all 3 and get a free unrestricted Palisades season pass for the rest of 26/27",
-    "Free goggles and a retail discount"
+    "Free goggles and a retail discount",
+    "Only want one lesson? Through Dec 20, 2026, Palisades also takes 50% off a single beginner lesson, rental and lift ticket bundle (Mountain Ready); see its Deals page for the price"
    ],
    "url": "https://www.palisadestahoe.com/plan-your-visit/snowboard-ski-lessons/camps-clinics-and-seasonal-programs/beginner-progression-pass"
   },
@@ -132,12 +133,12 @@
    ],
    "days": 3,
    "total": 199,
-   "blackout": "Online only. Cancellation fees $40 two days out, $60 one day out.",
+   "blackout": "First-time skiers and riders only. No refunds.",
    "expires": null,
    "expiresNote": "No end date posted. The page shows no season label.",
    "notes": [
     "2-hour lesson, rental and Meadow Day Pass each day; ages 13+, ski or snowboard",
-    "Lift access grows from the Easy-Rider carpet to the full mountain by day 3",
+    "Carpet only on day 1; beginner lifts added on days 2 and 3",
     "Covered terrain is on your Cali Pass, but the lessons and rentals are not"
    ],
    "url": "https://dodgeridge.com/lessons/"
@@ -325,6 +326,68 @@
     "One person only; non-transferable and non-refundable"
    ],
    "url": "https://www.mammothmountain.com/plan-your-trip/deals-and-packages/quad-pack-winter"
+  },
+  {
+   "id": "mammoth-mountain-ready",
+   "title": "Mountain Ready 4-hour beginner bundle",
+   "provider": "Mammoth Mountain",
+   "type": "lesson",
+   "resorts": [
+    "mammoth"
+   ],
+   "days": 1,
+   "total": 195,
+   "totalFrom": true,
+   "alt": "50% off if booked by Dec 20",
+   "blackout": "Valid any available date in 26/27. Price varies by date.",
+   "expires": "2026-12-20",
+   "expiresNote": "50% off when booked Dec 11–20, 2026.",
+   "notes": [
+    "4-hour lesson, beginner lift ticket and rental gear; no Ikon Pass needed",
+    "The page lists \"from $195\" without saying if that is before or after the 50% off, and its FAQ says rentals can cost extra, so check your cart",
+    "Ages 13+, first-timers and beginners; lift ticket covers Chairs 7, 11, 15 and 17"
+   ],
+   "url": "https://www.mammothmountain.com/plan-your-trip/lessons/snowboard-ski-school/mountain-ready"
+  },
+  {
+   "id": "mammoth-lesson-liftoff",
+   "title": "Lesson Liftoff, 3 beginner lessons",
+   "provider": "Mammoth Mountain",
+   "type": "lesson",
+   "resorts": [
+    "mammoth"
+   ],
+   "days": 3,
+   "total": 450,
+   "totalFrom": true,
+   "blackout": "Any 3 days in 26/27, same person for all three. Starting prices apply on select dates.",
+   "expires": null,
+   "expiresNote": "No end date posted.",
+   "notes": [
+    "First lesson from $150 (2-hour) or $195 (4-hour) with beginner lift ticket; rentals extra",
+    "Lessons 2 and 3 are $150 each: 4-hour lesson, lift ticket and rental gear",
+    "Finish all 3 and get a free 26/27 Quad Pack+ (4 days, no blackout dates)",
+    "Ages 13+, ski or snowboard"
+   ],
+   "url": "https://www.mammothmountain.com/plan-your-trip/lessons/snowboard-ski-school/lesson-liftoff"
+  },
+  {
+   "id": "mammoth-midweek-jan",
+   "title": "Midweek January $129 lift ticket",
+   "provider": "Mammoth Mountain",
+   "type": "advance",
+   "resorts": [
+    "mammoth"
+   ],
+   "days": 1,
+   "total": 129,
+   "blackout": "Valid Mon–Thu only: Jan 11–14, 19–21 and 25–28, 2027. Not valid on weekends.",
+   "expires": "2027-01-14",
+   "expiresNote": "Buy at least 14 days before your ski day, so Jan 14 is the last day to buy for Jan 28.",
+   "notes": [
+    "For midweek trips; weekends run $219–$269"
+   ],
+   "url": "https://www.mammothmountain.com/plan-your-trip/lift-tickets"
   },
   {
    "id": "palisades-bf-packs",

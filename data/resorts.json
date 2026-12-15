@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-07",
+ "checked": "2026-12-14",
  "holidays": [
   {
    "sat": "2026-11-28",
@@ -316,7 +316,7 @@
    "elev": 1890,
    "begNote": "No beginner ticket price published",
    "sio": false,
-   "open": "2026-12-11",
+   "open": "2026-12-18",
    "close": "2027-03-14",
    "openEst": false,
    "twilight": "Twilight hours on some days instead of night skiing (has closed around 5–7pm); check the resort's hours"
@@ -375,7 +375,7 @@
     "hol": 205,
     "win": 284,
     "conf": "range",
-    "note": "Advance online $131–$205 by date; same-day $164–$284. Epic Day Pass from ~$109/day"
+    "note": "Advance online $131–$205 by date; same-day $164–$284. Epic Day Pass went off sale Dec 6"
    },
    "rental": {
     "wk": 95,
@@ -408,7 +408,7 @@
     "hol": 205,
     "win": 284,
     "conf": "range",
-    "note": "Advance online ~$139–$205; window $219–$284. Epic Day Pass from ~$109/day"
+    "note": "Advance online ~$139–$205; window $219–$284. Epic Day Pass went off sale Dec 6"
    },
    "rental": {
     "wk": 95,
@@ -451,7 +451,7 @@
    "elev": 1830,
    "begNote": "Beginner ticket not checked for this resort",
    "sio": true,
-   "open": "2026-12-11",
+   "open": "2026-12-12",
    "close": "2027-07-18",
    "openEst": false,
    "night": "Fri–Sat nights, 4–9pm, mid-winter",
@@ -489,7 +489,7 @@
    "elev": 1370,
    "begNote": "Beginner ticket not checked for this resort",
    "sio": false,
-   "open": "2026-12-11",
+   "open": "2026-12-18",
    "close": "2027-03-28",
    "openEst": false,
    "night": "Largest night area in the US, 30+ lit runs; nightly to about 10pm"
@@ -571,7 +571,7 @@
    "elev": 1520,
    "begNote": "Beginner ticket not checked for this resort",
    "sio": true,
-   "open": "2026-12-11",
+   "open": "2026-12-18",
    "close": "2027-04-25",
    "openEst": false
   },
@@ -602,7 +602,7 @@
    "elev": 550,
    "begNote": "Beginner ticket not checked for this resort",
    "sio": false,
-   "open": "2026-12-12",
+   "open": "2026-12-18",
    "close": "2027-04-11",
    "openEst": false,
    "night": "Friday Night Lights on select Fridays",
@@ -640,7 +640,7 @@
    "elev": 1830,
    "begNote": "Beginner ticket not checked for this resort",
    "sio": false,
-   "open": "2026-12-26",
+   "open": "2026-12-12",
    "close": "2027-03-28",
    "openEst": false
   },
@@ -823,7 +823,7 @@
    },
    "rental": {
     "wk": 60,
-    "conf": "est"
+    "conf": "pub"
    },
    "lat": 43.468,
    "lon": -110.758,
@@ -851,7 +851,7 @@
     "wk": 136,
     "hol": 146,
     "conf": "est",
-    "note": "26/27 adult (18–69) from $122, price varies by day; weekend and holiday figures are estimates"
+    "note": "26/27 adult (18–69) from $122 bought 3+ days ahead, price varies by day; Any Day Flex ticket $164. Weekend and holiday figures are estimates"
    },
    "rental": {
     "wk": 55,
@@ -1143,7 +1143,7 @@
    },
    "begNote": "Covered by your Epic Pass",
    "sio": false,
-   "open": "2026-12-11",
+   "open": "2026-12-13",
    "close": "2027-04-11",
    "openEst": false,
    "night": "Select nights in peak season, until about 8pm"
@@ -1205,7 +1205,7 @@
    "begNote": "Covered by your Epic Pass",
    "epicLimit": "7d",
    "sio": true,
-   "open": "2026-12-12",
+   "open": "2026-12-14",
    "close": "2027-04-11",
    "openEst": false
   },
@@ -1236,7 +1236,7 @@
    "begNote": "Covered by your Epic Pass",
    "epicLimit": "7d",
    "sio": true,
-   "open": "2026-12-11",
+   "open": "2026-12-18",
    "close": "2027-04-11",
    "openEst": false
   },
@@ -1267,7 +1267,7 @@
    "begNote": "Covered by your Epic Pass",
    "epicLimit": "7d",
    "sio": true,
-   "open": "2026-12-11",
+   "open": "2026-12-18",
    "close": "2027-04-04",
    "openEst": false
   },
@@ -1329,7 +1329,7 @@
    "begNote": "Covered by your Epic Pass",
    "epicLimit": "7d",
    "sio": true,
-   "open": "2026-12-11",
+   "open": "2026-12-17",
    "close": "2027-04-19",
    "openEst": false,
    "night": "Select nights"
@@ -1361,7 +1361,7 @@
    "begNote": "Covered by your Epic Pass",
    "epicLimit": "7d",
    "sio": true,
-   "open": "2026-12-11",
+   "open": "2026-12-18",
    "close": "2027-04-04",
    "openEst": false,
    "night": "Most nights in season"
@@ -1452,7 +1452,7 @@
    },
    "begNote": "Covered by your Epic Pass",
    "sio": true,
-   "open": "2026-12-11",
+   "open": "2026-12-12",
    "close": "2027-04-18",
    "openEst": false
   },
@@ -1512,7 +1512,7 @@
    },
    "begNote": "Covered by your Epic Pass",
    "sio": true,
-   "open": "2026-12-12",
+   "open": "2026-12-19",
    "close": "2027-04-04",
    "openEst": false
   },
@@ -1572,7 +1572,7 @@
    },
    "begNote": "Covered by your Epic Pass",
    "sio": false,
-   "open": "2026-12-09",
+   "open": "2026-12-12",
    "close": "2027-04-04",
    "openEst": false
   },
@@ -1602,7 +1602,7 @@
    },
    "begNote": "Covered by your Epic Pass",
    "sio": false,
-   "open": "2026-12-11",
+   "open": "2026-12-18",
    "close": "2027-03-28",
    "openEst": false,
    "night": "Nightly, with Midnight Madness on select Saturdays"
@@ -1726,7 +1726,7 @@
    },
    "begNote": "Covered by your Epic Pass",
    "sio": false,
-   "open": "2026-12-12",
+   "open": "2026-12-19",
    "close": "2027-03-21",
    "openEst": false,
    "night": "Night skiing most nights in season"
@@ -1757,7 +1757,7 @@
    },
    "begNote": "Covered by your Epic Pass",
    "sio": false,
-   "open": "2026-12-12",
+   "open": "2026-12-19",
    "close": "2027-03-14",
    "openEst": false,
    "night": "Night skiing most nights in season"
@@ -1788,7 +1788,7 @@
    },
    "begNote": "Covered by your Epic Pass",
    "sio": true,
-   "open": "2026-12-11",
+   "open": "2026-12-18",
    "close": "2027-03-14",
    "openEst": false,
    "night": "Night skiing most nights in season"
@@ -1881,7 +1881,7 @@
    },
    "begNote": "Covered by your Epic Pass",
    "sio": false,
-   "open": "2026-12-18",
+   "open": "2026-12-19",
    "close": "2027-03-07",
    "openEst": false,
    "night": "Night skiing most nights in season"
@@ -2340,5 +2340,5 @@
    "note": "Unlimited on Epic Pass."
   }
  ],
- "seasonSrc": "OnTheSnow projected opening/closing dates, checked Dec 7, 2026"
+ "seasonSrc": "OnTheSnow projected opening/closing dates, checked Dec 14, 2026"
 }
