@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-14",
+ "checked": "2026-12-21",
  "deals": [
   {
    "id": "china-online",
@@ -17,7 +17,7 @@
    "notes": [
     "As low as $139 online ($129 early/late season) vs up to $179 at the window"
    ],
-   "url": "https://skichinapeak.com/lift-tickets"
+   "url": "https://shop.skichinapeak.com/winter"
   },
   {
    "id": "palisades-opening-99",
@@ -56,8 +56,7 @@
     "3 group lessons with lift access and rentals each day; ski or snowboard",
     "First-timers only, ages 13+",
     "Finish all 3 and get a free unrestricted Palisades season pass for the rest of 26/27",
-    "Free goggles and a retail discount",
-    "Only want one lesson? Through Dec 20, 2026, Palisades also takes 50% off a single beginner lesson, rental and lift ticket bundle (Mountain Ready); see its Deals page for the price"
+    "Free goggles and a retail discount"
    ],
    "url": "https://www.palisadestahoe.com/plan-your-visit/snowboard-ski-lessons/camps-clinics-and-seasonal-programs/beginner-progression-pass"
   },
@@ -163,7 +162,7 @@
      329
     ]
    ],
-   "blackout": "Valid any day of the 26/27 winter season; no blackout dates listed.",
+   "blackout": "No blackout dates; valid any day the resort is open in 26/27. Unused days expire at season end.",
    "expires": null,
    "expiresNote": "No end date posted. The lower pre-season price ended Nov 30, 2026.",
    "notes": [
@@ -171,7 +170,7 @@
     "Days don't need to be consecutive",
     "No refunds, upgrades or exchanges"
    ],
-   "url": "https://www.skichinapeak.com/multi-day-passes"
+   "url": "https://shop.skichinapeak.com/multi-day-passes"
   },
   {
    "id": "bear-anytime-packs",
@@ -437,6 +436,44 @@
     "Both tickets must be used the same day"
    ],
    "url": "https://www.bearvalley.com/deals-discounts"
+  },
+  {
+   "id": "mthigh-skimore-savemore",
+   "title": "Ski More. Save More. $99 weekend tickets",
+   "provider": "Mountain High",
+   "type": "advance",
+   "resorts": [
+    "mthigh"
+   ],
+   "days": 1,
+   "total": 99,
+   "blackout": "Not valid on holidays: Dec 26–Jan 3, Jan 16–18, Feb 13–15. Unlocks after you buy one ticket online at the posted calendar rate.",
+   "expires": null,
+   "expiresNote": "Unlocked rates last through the end of the 26/27 season.",
+   "notes": [
+    "Buy 1 ticket online at the posted rate, then later tickets are $99 weekends and $79 weekdays (non-holiday)",
+    "Online only, logged in to your account; limit 1 ticket per day"
+   ],
+   "url": "https://www.mthigh.com/site/connect/blog/authors/john_mccolly/ski-more-save-more"
+  },
+  {
+   "id": "china-skimore-savemore",
+   "title": "Ski More. Save More. $99 weekend tickets",
+   "provider": "China Peak",
+   "type": "advance",
+   "resorts": [
+    "china"
+   ],
+   "days": 1,
+   "total": 99,
+   "blackout": "Not valid on holidays: Dec 26–Jan 3, Jan 16–18, Feb 13–15. Unlocks after you buy one ticket online at the posted calendar rate.",
+   "expires": null,
+   "expiresNote": "Unlocked rates last through the end of the 26/27 season.",
+   "notes": [
+    "Buy 1 ticket online at the posted rate, then later tickets are $99 weekends and $79 weekdays (non-holiday)",
+    "Online only, logged in to your account; limit 1 ticket per day"
+   ],
+   "url": "https://www.skichinapeak.com/skimore-savemore"
   }
  ]
 }

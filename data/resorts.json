@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-14",
+ "checked": "2026-12-21",
  "holidays": [
   {
    "sat": "2026-11-28",
@@ -184,7 +184,7 @@
    "summit": 8709,
    "vert": 1679,
    "site": "https://www.skichinapeak.com/",
-   "tickets": "https://skichinapeak.com/lift-tickets",
+   "tickets": "https://shop.skichinapeak.com/winter",
    "price": {
     "wk": 139,
     "hol": 179,
@@ -316,7 +316,7 @@
    "elev": 1890,
    "begNote": "No beginner ticket price published",
    "sio": false,
-   "open": "2026-12-18",
+   "open": "2026-12-26",
    "close": "2027-03-14",
    "openEst": false,
    "twilight": "Twilight hours on some days instead of night skiing (has closed around 5–7pm); check the resort's hours"
@@ -489,7 +489,7 @@
    "elev": 1370,
    "begNote": "Beginner ticket not checked for this resort",
    "sio": false,
-   "open": "2026-12-18",
+   "open": "2026-12-21",
    "close": "2027-03-28",
    "openEst": false,
    "night": "Largest night area in the US, 30+ lit runs; nightly to about 10pm"
@@ -602,7 +602,7 @@
    "elev": 550,
    "begNote": "Beginner ticket not checked for this resort",
    "sio": false,
-   "open": "2026-12-18",
+   "open": "2026-12-26",
    "close": "2027-04-11",
    "openEst": false,
    "night": "Friday Night Lights on select Fridays",
@@ -1329,7 +1329,7 @@
    "begNote": "Covered by your Epic Pass",
    "epicLimit": "7d",
    "sio": true,
-   "open": "2026-12-17",
+   "open": "2026-12-19",
    "close": "2027-04-19",
    "openEst": false,
    "night": "Select nights"
@@ -1482,7 +1482,7 @@
    },
    "begNote": "Covered by your Epic Pass",
    "sio": true,
-   "open": "2026-12-12",
+   "open": "2026-12-19",
    "close": "2027-04-04",
    "openEst": false
   },
@@ -1602,7 +1602,7 @@
    },
    "begNote": "Covered by your Epic Pass",
    "sio": false,
-   "open": "2026-12-18",
+   "open": "2026-12-20",
    "close": "2027-03-28",
    "openEst": false,
    "night": "Nightly, with Midnight Madness on select Saturdays"
@@ -1633,7 +1633,7 @@
    },
    "begNote": "Covered by your Epic Pass",
    "sio": true,
-   "open": "2026-12-19",
+   "open": "2026-12-26",
    "close": "2027-03-14",
    "openEst": false,
    "night": "Night skiing most nights in season"
@@ -1664,7 +1664,7 @@
    },
    "begNote": "Covered by your Epic Pass",
    "sio": false,
-   "open": "2026-12-19",
+   "open": "2026-12-26",
    "close": "2027-03-14",
    "openEst": false,
    "night": "Night skiing most nights in season"
@@ -1695,7 +1695,7 @@
    },
    "begNote": "Covered by your Epic Pass",
    "sio": false,
-   "open": "2026-12-18",
+   "open": "2026-12-26",
    "close": "2027-03-14",
    "openEst": false,
    "night": "Night skiing most nights in season"
@@ -1726,7 +1726,7 @@
    },
    "begNote": "Covered by your Epic Pass",
    "sio": false,
-   "open": "2026-12-19",
+   "open": "2026-12-26",
    "close": "2027-03-21",
    "openEst": false,
    "night": "Night skiing most nights in season"
@@ -1757,7 +1757,7 @@
    },
    "begNote": "Covered by your Epic Pass",
    "sio": false,
-   "open": "2026-12-19",
+   "open": "2026-12-26",
    "close": "2027-03-14",
    "openEst": false,
    "night": "Night skiing most nights in season"
@@ -1788,7 +1788,7 @@
    },
    "begNote": "Covered by your Epic Pass",
    "sio": true,
-   "open": "2026-12-18",
+   "open": "2026-12-25",
    "close": "2027-03-14",
    "openEst": false,
    "night": "Night skiing most nights in season"
@@ -1819,7 +1819,7 @@
    },
    "begNote": "Covered by your Epic Pass",
    "sio": true,
-   "open": "2026-12-19",
+   "open": "2026-12-25",
    "close": "2027-03-14",
    "openEst": false,
    "night": "Night skiing most nights in season"
