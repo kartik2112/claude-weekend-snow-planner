@@ -237,6 +237,12 @@ tr.hidden{display:none}
 #map{height:min(72vh,680px);width:100%;background:var(--well)}
 .mapnote{position:absolute;left:10px;bottom:10px;z-index:500;font-size:11px;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 8px;max-width:70%}
 .mapnote:empty{display:none}
+.chip-ch{font-size:9.5px;font-weight:800;letter-spacing:.04em;border-radius:5px;padding:1px 5px;color:#fff;white-space:nowrap;cursor:help}
+.chip-ch.ok{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.chlist{display:flex;flex-direction:column;gap:6px}
+.chrow{display:flex;gap:8px;align-items:flex-start;font-size:12.5px}
+.chrow .chip-ch{flex:none;margin-top:1px}
+.chrow small{display:block;color:var(--muted);font-size:11.5px}
 /* Caltrans road conditions layer */
 .ctbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:8px 12px;border-bottom:1px solid var(--line)}
 .ctl{display:flex;flex-wrap:wrap;gap:6px}
@@ -700,6 +706,7 @@ function sortVal(r){
  if(S.sort==="cost")return datesFor(sat).reduce((a,d)=>a+dayCost(r,d).total,0);
  return 0;}
 function render(){
+ chainLoad();
  const wrap=$("#gridwrap");const mode=S.mode;
  document.querySelectorAll("#modeSeg button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===mode)));
  $("#cali").checked=S.cali;$("#sio").checked=S.sio;$("#nightOnly").checked=!!S.nightOnly;$("#favOnly").checked=S.favOnly;$("#showHidden").checked=S.showHidden;{const n=Object.keys(S.nope).filter(k=>S.nope[k]).length;$("#hcount").textContent=n?` (${n})`:"";}$("#epic").checked=S.epic;$("#caliLbl").classList.toggle("off",S.epic);$("#beg").closest(".tog").classList.toggle("off",S.epic);$("#beg").checked=S.beg;$("#gearAll").checked=S.gearAll;$("#sort").value=S.sort;
@@ -734,7 +741,7 @@ function render(){
   h+=`<tr class="group${col?" collapsed":""}"><td colspan="${weekends.length+1}"><div class="gl"><button type="button" data-g="${g.id}" aria-expanded="${!col}"><span class="car">▼</span><span class="gt">${label}</span><span class="cnt">${rs.length}</span><span class="gn">${note}</span></button></div></td></tr>`;
   rs.forEach(r=>{
    const pb=S.epic?`<span class="passb cali">${r.epicLimit?"EPIC 7D":"EPIC"}</span>`:r.pass==="cali"?`<span class="passb cali">CALI</span>`:r.pass==="pa"?`<span class="passb pa">PA</span>`:`<span class="passb none">PAID</span>`;
-   h+=`<tr class="${col?"hidden":""}${S.nope[r.id]?" nope-row":""}"><th class="rh" scope="row"><div class="rname">${r.home?'<span class="home">HOME</span>':""}<a href="${r.site}" target="_blank" rel="noopener">${r.name}</a><span class="fx"><button type="button" class="fbtn${S.fav[r.id]?" on":""}" data-fav="${r.id}" aria-pressed="${!!S.fav[r.id]}" title="Favorite">${S.fav[r.id]?"★":"☆"}</button><button type="button" class="fbtn nope${S.nope[r.id]?" on":""}" data-nope="${r.id}" aria-pressed="${!!S.nope[r.id]}" title="${S.nope[r.id]?"Show again":"Not interested (hide)"}">⊘</button></span></div><div class="rmeta">${pb}<span class="dr">${r.drive}</span>${r.sio?'<span class="sio" title="Ski-in/ski-out lodging">SKI-IN</span>':""}${r.night?`<span class="sio night" title="Night skiing: ${r.night}">NIGHT</span>`:r.twilight?`<span class="sio twi" title="Twilight skiing: ${r.twilight}">TWILIGHT</span>`:""}${gearOn(r)?`<button type="button" class="gearbtn" data-gear="${r.id}" aria-pressed="true" title="Remove snowboard rental for ${r.name}">${ico("board",11)}$${r.rental.wk}</button>`:""}</div></th>`;
+   h+=`<tr class="${col?"hidden":""}${S.nope[r.id]?" nope-row":""}"><th class="rh" scope="row"><div class="rname">${r.home?'<span class="home">HOME</span>':""}<a href="${r.site}" target="_blank" rel="noopener">${r.name}</a><span class="fx"><button type="button" class="fbtn${S.fav[r.id]?" on":""}" data-fav="${r.id}" aria-pressed="${!!S.fav[r.id]}" title="Favorite">${S.fav[r.id]?"★":"☆"}</button><button type="button" class="fbtn nope${S.nope[r.id]?" on":""}" data-nope="${r.id}" aria-pressed="${!!S.nope[r.id]}" title="${S.nope[r.id]?"Show again":"Not interested (hide)"}">⊘</button></span></div><div class="rmeta">${pb}<span class="dr">${r.drive}</span>${chainChip(r)}${r.sio?'<span class="sio" title="Ski-in/ski-out lodging">SKI-IN</span>':""}${r.night?`<span class="sio night" title="Night skiing: ${r.night}">NIGHT</span>`:r.twilight?`<span class="sio twi" title="Twilight skiing: ${r.twilight}">TWILIGHT</span>`:""}${gearOn(r)?`<button type="button" class="gearbtn" data-gear="${r.id}" aria-pressed="true" title="Remove snowboard rental for ${r.name}">${ico("board",11)}$${r.rental.wk}</button>`:""}</div></th>`;
    if(!col)weekends.forEach(sat=>h+=cellHTML(r,sat));
    h+=`</tr>`;
   });
@@ -1022,7 +1029,7 @@ function popHTML(r){const sat=weekends[0],ds=datesFor(sat);
   return c?`<b>${lbl}</b><span>avg ${T(c.hi)}°/${T(c.lo)}° · ${c.sp}% snow days</span>`:"";}).join("");
  const fr=fresh(r.id,ds[0]);const cost=ds.reduce((a,d)=>a+dayCost(r,d).total,0);
  const g=startLL();const rk=g[0].toFixed(4)+","+g[1].toFixed(4)+"|"+r.id;const rt=ROUTES[rk];
- return`<div class="pop"><h4>${r.name}</h4><div class="pm">${r.st} · ${rt?fmtDur(rt.d)+" · "+Math.round(rt.m/1609)+" mi from your start":r.drive}${fr>=1?` · <span style="color:var(--snow);font-weight:700">+${Math.round(fr)}″ new</span>`:""}</div><div class="pd">${rows}<b>Cost</b><span>${cost?"$"+cost:"Covered by your pass"}</span></div><button type="button" data-open="${r.id}">Details</button></div>`;}
+ return`<div class="pop"><h4>${r.name}</h4><div class="pm">${r.st} · ${rt?fmtDur(rt.d)+" · "+Math.round(rt.m/1609)+" mi from your start":r.drive}${fr>=1?` · <span style="color:var(--snow);font-weight:700">+${Math.round(fr)}″ new</span>`:""}</div><div class="pd">${rows}${chainPop(r)}<b>Cost</b><span>${cost?"$"+cost:"Covered by your pass"}</span></div><button type="button" data-open="${r.id}">Details</button></div>`;}
 function renderMap(){
  loadLeaflet().then(()=>{
   if(!LMAP){LMAP=L.map("map",{zoomControl:true,attributionControl:true,worldCopyJump:true}).setView([39,-110],5);
@@ -1088,6 +1095,75 @@ function renderFresh(){
  <div>Prices are adult single-day weekend rates; "$~" is estimated from the last published or reported rate. Palisades, Northstar and Heavenly price by date, so their tiles show a typical advance-online price (window rates run higher). Powder Alliance gives Cali Pass holders 3 free days per partner resort, Sunday–Friday, non-holiday. Confirm on the resort site before you drive.</div>`;
 }
 
+/* ---------- chain controls on each California resort's access roads (live, Caltrans CWWP2) ----------
+   Start-independent: the checkpoints on the last stretch of road into each resort. If "Show roads" has
+   drawn a route from your start, checkpoints along that route are added as "On your drive". */
+/* gw = the gateway where you turn off toward the resort on the usual approach from the Bay Area / LA;
+   only checkpoints on the listed routes between the gateway and the resort count */
+const CH_CFG={
+ dodge:{d:[10],rt:["SR-108"],gw:[38.069,-120.183],via:"SR-108 from Mi-Wuk",skip:/SONORA PASS/i},
+ bear:{d:[10],rt:["SR-4","SR-207"],gw:[38.255,-120.35],via:"SR-4 from Arnold",skip:/EBBETTS/i},
+ china:{d:[6],rt:["SR-168"],gw:[37.104,-119.318],via:"SR-168 from Shaver Lake"},
+ mthigh:{d:[7,8],rt:["SR-2","SR-138"],gw:[34.353,-117.44],via:"SR-138 / SR-2 from I-15"},
+ sierra:{d:[3],rt:["US-50"],gw:[38.775,-120.296],via:"US-50 from Kyburz"},
+ shasta:{d:[2],rt:["SR-89"],gw:[41.268,-122.29],via:"SR-89 from I-5"},
+ palisades:{d:[3],rt:["SR-89"],gw:[39.326,-120.207],via:"SR-89 from Truckee"},
+ northstar:{d:[3],rt:["SR-267"],gw:[39.315,-120.15],via:"SR-267 from Truckee"},
+ heavenly:{d:[3],rt:["US-50"],gw:[38.81,-120.03],via:"US-50 over Echo Summit",note:"Nevada-side roads (Kingsbury Grade, Mt. Rose) are run by NDOT and aren't covered."},
+ sugarbowl:{d:[3],rt:["I-80"],gw:[39.318,-120.44],via:"I-80 from Kingvale",note:"Old Hwy 40 (Donner Pass Rd) east of the resort is often closed in winter; the Soda Springs approach is what counts."},
+ boreal:{d:[3],rt:["I-80"],gw:[39.318,-120.44],via:"I-80 from Kingvale"},
+ kirkwood:{d:[10],rt:["SR-88"],gw:[38.672,-120.13],via:"SR-88 from Silver Lake",skip:/CARSON PASS/i},
+ mammoth:{d:[9],rt:["SR-203","US-395"],gw:[37.648,-118.962],via:"SR-203 from US-395"}
+};
+/* MAX, MIN, TTA and TTSD are truck-only codes (Donner Summit), so they don't count for cars */
+const CH_RANK={"R-1":1,"R-2":2,"R-3":3,"HT":3,"RC":4,"ROAD CLOSED":4};
+const chR=st=>CH_RANK[st]||0;
+const CH_SHORT={"R-1":"R1 chains","R-2":"R2 chains","R-3":"R3 chains","HT":"Traffic held","RC":"Road closed","ROAD CLOSED":"Road closed"};
+let CH=null,CH_P=null,CH_AT=0,CH_BLOCK=false;
+function chKm(a,b,c,d){const p=Math.PI/180,x=Math.sin((c-a)*p/2)**2+Math.cos(a*p)*Math.cos(c*p)*Math.sin((d-b)*p/2)**2;return 12742*Math.asin(Math.sqrt(x));}
+function chainLoad(force){
+ if(CH_BLOCK&&!force)return Promise.resolve(null);if(CH_P&&!force)return CH_P;if(CH&&!force&&Date.now()-CH_AT<4*60*1000)return Promise.resolve(CH);
+ const ds=[2,3,6,7,8,9,10];
+ CH_P=Promise.allSettled(ds.map(d=>ctFeed("cc",d))).then(rs=>{
+  const pts=[];let ok=0;
+  rs.forEach(r=>{if(r.status!=="fulfilled")return;ok++;r.value.forEach(c=>{const L0=c.location||{},la=+L0.latitude,lo=+L0.longitude;if(!isFinite(la)||!isFinite(lo)||c.inService==="false")return;
+   const sd=c.statusData||{};pts.push({la,lo,rt:L0.route||"",nm:L0.locationName||"",dir:L0.direction||"",near:L0.nearbyPlace||"",el:L0.elevation||"",st:sd.status||"",desc:sd.statusDescription||"",ts:sd.statusTimestamp||{}});});});
+  CH_P=null;if(!ok){CH_BLOCK=true;return null;}
+  CH=pts;CH_AT=Date.now();render();if($("#drawer").classList.contains("on")&&curDrawer)openDrawer(curDrawer[0],curDrawer[1]);return CH;}).catch(()=>{CH_P=null;return null;});
+ return CH_P;}
+setInterval(()=>{if(!document.hidden&&CH)chainLoad(true);},10*60*1000);
+function chainApproach(r){const c=CH_CFG[r.id];if(!c||!CH)return null;
+ const[ga,go]=c.gw,gr=chKm(ga,go,r.lat,r.lon),slack=Math.max(3,gr*.3);/* checkpoint must lie in the corridor gateway -> resort */
+ const list=CH.filter(p=>c.rt.includes(p.rt)&&!(c.skip&&c.skip.test(p.nm))&&chKm(ga,go,p.la,p.lo)+chKm(p.la,p.lo,r.lat,r.lon)<=gr+slack)
+  .map(p=>Object.assign({},p,{km:chKm(r.lat,r.lon,p.la,p.lo)})).sort((a,b)=>chR(b.st)-chR(a.st)||a.km-b.km);
+ return list;}
+function chainWorst(list){return list&&list.length?list.reduce((w,p)=>chR(p.st)>chR(w.st)?p:w,list[0]):null;}
+function chainRouteHits(r){if(!CH)return null;const g=startLL();const rt=ROUTES[g[0].toFixed(4)+","+g[1].toFixed(4)+"|"+r.id];if(!rt||!rt.p)return null;
+ const line=decPoly(rt.p);let s1=90,w=180,n=-90,e=-180;line.forEach(([a,b])=>{s1=Math.min(s1,a);n=Math.max(n,a);w=Math.min(w,b);e=Math.max(e,b);});
+ const cand=CH.filter(p=>p.la>=s1-.01&&p.la<=n+.01&&p.lo>=w-.01&&p.lo<=e+.01&&chR(p.st)>0);const hits=[];
+ cand.forEach(p=>{let best=1e9,bi=0;for(let i=0;i<line.length-1;i+=1){const d=chKm(p.la,p.lo,line[i][0],line[i][1]);if(d<best){best=d;bi=i;}}
+  if(best>0.35)return;const a=line[Math.max(0,bi-3)],b=line[Math.min(line.length-1,bi+3)],dy=b[0]-a[0],dx=b[1]-a[1];
+  const D=(p.dir||"")[0];const okDir=!D||(D==="E"&&dx>=0)||(D==="W"&&dx<=0)||(D==="N"&&dy>=0)||(D==="S"&&dy<=0);if(okDir)hits.push(Object.assign({},p,{i:bi}));});
+ const seen={};return hits.sort((a,b)=>a.i-b.i).filter(h=>{const k=h.rt+h.nm+h.st;if(seen[k])return false;seen[k]=1;return true;});}
+function chColor(st){return ctChain(st)[0];}
+function chainChip(r){if(!CH_CFG[r.id]||!CH)return"";const list=chainApproach(r);const w=chainWorst(list);if(!list||!list.length)return"";
+ const rank=chR(w.st);const t=list.filter(p=>chR(p.st)>0).slice(0,3).map(p=>`${p.rt} ${p.nm}: ${CH_SHORT[p.st]||p.st}`).join("; ");
+ return rank===0?`<span class="chip-ch ok" title="No chain controls on ${esc(CH_CFG[r.id].via)} right now (Caltrans)">No chains</span>`
+  :`<span class="chip-ch" style="background:${chColor(w.st)}" title="Now, on ${esc(CH_CFG[r.id].via)} (Caltrans): ${esc(t)}">${esc(CH_SHORT[w.st]||w.st)}</span>`;}
+function chainPop(r){if(!CH_CFG[r.id]||!CH)return"";const w=chainWorst(chainApproach(r));if(!w)return"";const rank=chR(w.st);
+ const hits=chainRouteHits(r);const hw=hits&&hits.length?chainWorst(hits):null;
+ return`<b>Chains now</b><span>${rank?`<span style="color:${chColor(w.st)};font-weight:800">${esc(CH_SHORT[w.st]||w.st)}</span> · ${esc(w.rt)} ${esc(w.nm)}`:"None on "+esc(CH_CFG[r.id].via)}</span>${hits?`<b>Your drive</b><span>${hw?`<span style="color:${chColor(hw.st)};font-weight:800">${esc(CH_SHORT[hw.st]||hw.st)}</span> · ${esc(hw.rt)} ${esc(hw.nm)}`:"No chain controls"}</span>`:""}`;}
+function chainDrawer(r){const c=CH_CFG[r.id];if(!c)return"";
+ if(!CH)return CH_BLOCK?`<div class="sec"><h3>Chain controls now</h3><p class="small muted" style="margin:0">Live Caltrans chain status can't load inside Claude. It shows on the <a href="https://kartik2112.github.io/claude-weekend-snow-planner/" target="_blank" rel="noopener">GitHub Pages version</a>, or check <a href="https://quickmap.dot.ca.gov/" target="_blank" rel="noopener">QuickMap</a>.</p></div>`:"";
+ const list=chainApproach(r)||[];const active=list.filter(p=>chR(p.st)>0);const hits=chainRouteHits(r);
+ const row=p=>`<div class="chrow"><span class="chip-ch" style="background:${chColor(p.st)}">${esc(CH_SHORT[p.st]||p.st)}</span><span>${esc(p.rt)} · ${esc(p.nm)}${p.dir?" ("+esc(p.dir)+"bound)":""}<small>${esc(p.desc)}</small></span></div>`;
+ let h=`<div class="sec"><h3>Chain controls now · ${esc(c.via)}</h3>`;
+ h+=active.length?`<div class="chlist">${active.slice(0,6).map(row).join("")}</div>`:`<p class="small" style="margin:0">No chain controls on the roads into ${esc(r.name)} right now.</p>`;
+ if(hits)h+=`<h3 style="margin-top:12px">On your drive from ${esc(S.start)}</h3>`+(hits.length?`<div class="chlist">${hits.slice(0,8).map(row).join("")}</div>`:`<p class="small" style="margin:0">No chain controls along your route right now.</p>`);
+ else h+=`<p class="small muted" style="margin:8px 0 0">Press <b>Show roads</b> on the Map to also check chain controls along your whole drive.</p>`;
+ h+=`<p class="small muted" style="margin:8px 0 0">Live from Caltrans${CH_AT?", "+new Date(CH_AT).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"}):""}. Conditions change fast; check again before you leave.${c.note?" "+esc(c.note):""}</p></div>`;
+ return h;}
+
 /* ---------- Caltrans road conditions (live CWWP2 feeds, loaded for the districts in view) ---------- */
 let ctPop=false,ctDirty=false,CTLAYER=null,ctT=null,ctRun=0,ctBlocked=false,CTS=null,ctTick=null;
 const CT_DIST={1:[38.67,-124.48,42.0,-122.34],2:[39.6,-123.72,42.01,-120.0],3:[38.02,-122.94,40.15,-119.88],4:[36.89,-123.63,38.86,-121.21],5:[34.33,-122.32,37.29,-119.44],6:[34.79,-120.92,37.78,-117.98],7:[33.66,-119.5,34.9,-117.65],8:[33.43,-117.8,35.81,-114.13],9:[34.82,-119.65,38.71,-115.65],10:[36.74,-121.59,38.93,-119.2],11:[32.53,-117.61,33.51,-114.46],12:[33.33,-118.13,33.95,-117.41]};
@@ -1109,7 +1185,7 @@ function ctUI(){const on=!!S.ct;$("#ctOn").checked=on;$("#ctLayers").hidden=!on;
 function ctSched(ms){clearTimeout(ctT);if(!S.ct)return;ctT=setTimeout(ctRefresh,ms==null?350:ms);}
 function ctQuickUrl(){if(!LMAP)return"https://quickmap.dot.ca.gov/";const c=LMAP.getCenter(),z=Math.max(6,Math.min(15,LMAP.getZoom()));
  return"https://quickmap.dot.ca.gov/?view="+encodeURIComponent(c.lat.toFixed(4)+","+c.lng.toFixed(4)+","+z)+"&layers="+encodeURIComponent("cameras,chain_controls,chp_incidents,cms,full_closures,highway_info,lane_closures,rest_areas,snow_plows,speed");}
-const CT_CHAIN={"R-0":["#94a3b8","No restrictions"],"R-1":["#eab308","R1 · chains or snow tires"],"R-2":["#ea580c","R2 · chains unless 4WD/AWD + snow tires"],"R-3":["#dc2626","R3 · chains on all vehicles"],"MAX":["#dc2626","Maximum chain control"],"MIN":["#eab308","Minimum chain control"],"RC":["#111827","Road closed"],"ROAD CLOSED":["#111827","Road closed"],"HT":["#7c3aed","Traffic held"]};
+const CT_CHAIN={"R-0":["#94a3b8","No restrictions"],"R-1":["#eab308","R1 · chains or snow tires"],"R-2":["#ea580c","R2 · chains unless 4WD/AWD + snow tires"],"R-3":["#dc2626","R3 · chains on all vehicles"],"MAX":["#a78bfa","Trucks only · max truck chains"],"MIN":["#a78bfa","Trucks only · min truck chains"],"TTA":["#a78bfa","Trucks only · truck-trailers turned around"],"TTSD":["#a78bfa","Trucks only · doubles turned around"],"RC":["#111827","Road closed"],"ROAD CLOSED":["#111827","Road closed"],"HT":["#7c3aed","Traffic held"]};
 function ctChain(st){return CT_CHAIN[st]||["#7c3aed",st||"Unknown"];}
 const ctNum=v=>{const n=parseFloat(v);return isFinite(n)?n:null;};
 const ctF=t=>{const n=ctNum(t);return n==null||Math.abs(n)>=1000?null:Math.round(n/10*9/5+32);};
@@ -1124,7 +1200,7 @@ async function ctRefresh(){
  const dists=Object.keys(CT_DIST).map(Number).filter(d=>{const[s1,w,n,e]=CT_DIST[d];return!(n<b.getSouth()||s1>b.getNorth()||e<b.getWest()||w>b.getEast());});
  const live=CT_LAYERS.filter(([k,,t])=>t&&S.ctl[k]);const stat=CT_LAYERS.filter(([k,,t])=>!t&&S.ctl[k]);
  const leg=[];
- if(S.ctl.chains)leg.push("<b>Chain controls</b>"+[["R-1","R1"],["R-2","R2"],["R-3","R3 / max chains"],["RC","Road closed"],["R-0","No chains (zoom in)"]].map(([k,l])=>`<div><i style="background:${CT_CHAIN[k][0]}"></i>${l}</div>`).join(""));
+ if(S.ctl.chains)leg.push("<b>Chain controls</b>"+[["R-1","R1"],["R-2","R2"],["R-3","R3"],["RC","Road closed"],["R-0","No chains / trucks only (zoom in)"]].map(([k,l])=>`<div><i style="background:${CT_CHAIN[k][0]}"></i>${l}</div>`).join(""));
  if(S.ctl.closures)leg.push(`<b>Closures</b><div><i style="background:#dc2626"></i>Full closure</div><div><i style="background:#f97316"></i>Lane / one-way</div>`);
  $("#ctLeg").innerHTML=leg.join("");$("#ctLeg").hidden=!leg.length;
  if(!dists.length){CTLAYER.clearLayers();$("#ctStat").textContent="Caltrans data covers California only.";return;}
@@ -1139,8 +1215,8 @@ async function ctRefresh(){
  res.forEach(r=>{if(r.status!=="fulfilled")return;const v=r.value;if(v.k==="static"){by.static=v.j;return;}(by[v.k]=by[v.k]||[]).push(...v.rows);});
  let n=0,nCam=0,camCap=false,chainOn=0;const now=Date.now()/1000;
  (by.chains||[]).forEach(c=>{const L0=c.location||{},la=ctNum(L0.latitude),lo=ctNum(L0.longitude);if(!inB(la,lo))return;const st=(c.statusData||{}).status||"";
-  if(st==="R-0"&&z<9)return;if(st!=="R-0")chainOn++;const[col,lab]=ctChain(st);
-  const m=L.circleMarker([la,lo],{radius:st==="R-0"?4:7,color:"#fff",weight:1.5,fillColor:col,fillOpacity:.95});
+  const car=chR(st)>0;if(!car&&z<9)return;if(car)chainOn++;const[col,lab]=ctChain(st);
+  const m=L.circleMarker([la,lo],{radius:car?7:4,color:"#fff",weight:1.5,fillColor:col,fillOpacity:.95});
   m.bindTooltip(`${esc(L0.route||"")} ${esc(L0.locationName||"")}: ${esc(lab.split(" · ")[0])}`);
   m.bindPopup(()=>`<div class="ctpop"><h5>${esc(L0.route||"")} · ${esc(L0.locationName||"")}</h5><div class="cm">${esc(L0.direction||"")}bound near ${esc(L0.nearbyPlace||"")} · ${esc(L0.elevation||"?")} ft</div><span class="cs" style="background:${col}">${esc(lab)}</span><div>${esc((c.statusData||{}).statusDescription||"")}</div><div class="cm" style="margin-top:4px">Status since ${esc(ctTime((c.statusData||{}).statusTimestamp?.statusDate,(c.statusData||{}).statusTimestamp?.statusTime))}</div></div>`);
   m.addTo(CTLAYER);n++;});
@@ -1209,6 +1285,7 @@ function openDrawer(rid,sat){
   b+=`</div>`;
  });
  b+=`</div>`;
+ b+=chainDrawer(r);
  if(S.events&&EV){const list=eventsFor(r.id,sat),win=evWindow(sat);
   b+=`<div class="sec"><h3>Events &amp; après · ${win.map(d=>DOW[pd(d).getUTCDay()]).join("–")}</h3>`;
   b+=list.length?`<div class="evlist">${list.map(({e,ds})=>`<div class="evrow k-${e.k}${e.est?" est":""}"><div class="et"><span aria-hidden="true">${EV_ICO[e.k]||"•"}</span><a href="${esc(e.u)}" target="_blank" rel="noopener">${esc(e.n)} ↗</a></div><div class="ew">${e.sel?"Select weekends":ds.map(d=>DOW[pd(d).getUTCDay()]+" "+fmtD(d)).join(", ")}${e.t?" · "+esc(e.t):""} · <span class="evtag">${esc(EV.kinds[e.k]||e.k)}</span>${e.est?' <span class="evtag">Est. date</span>':""}</div>${e.d?`<div class="ex">${esc(e.d)}</div>`:""}</div>`).join("")}</div>`:`<p class="small muted" style="margin:0">Nothing posted for this weekend yet.</p>`;
