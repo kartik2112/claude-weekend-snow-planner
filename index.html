@@ -974,13 +974,16 @@ async function geocode(addr){
  const j=await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&q="+encodeURIComponent(addr)).then(r=>{if(!r.ok)throw new Error("geocode "+r.status);return r.json();});
  if(!j.length)throw new Error("notfound");
  S.geo={addr,lat:+j[0].lat,lon:+j[0].lon};save();return S.geo;}
+/* Google encoded-polyline decoder (precision 5), used for OSRM's full-detail route geometry */
+function decPoly(str){const out=[];let i=0,la=0,lo=0;while(i<str.length){for(const k of[0,1]){let b,sh=0,res=0;do{b=str.charCodeAt(i++)-63;res|=(b&31)<<sh;sh+=5;}while(b>=32);const dv=res&1?~(res>>1):res>>1;if(k)lo+=dv;else la+=dv;}out.push([la/1e5,lo/1e5]);}return out;}
 async function routeTo(g,r){
- const key=g.lat.toFixed(4)+","+g.lon.toFixed(4)+"|"+r.id;if(ROUTES[key])return ROUTES[key];
- const u=`https://router.project-osrm.org/route/v1/driving/${g.lon},${g.lat};${r.lon},${r.lat}?overview=simplified&geometries=geojson`;
+ const key=g.lat.toFixed(4)+","+g.lon.toFixed(4)+"|"+r.id;const hit=ROUTES[key];
+ if(hit&&hit.p)return{d:hit.d,m:hit.m,c:decPoly(hit.p)};
+ const u=`https://router.project-osrm.org/route/v1/driving/${g.lon},${g.lat};${r.lon},${r.lat}?overview=full&geometries=polyline`;
  const j=await fetch(u).then(x=>{if(!x.ok)throw new Error("route "+x.status);return x.json();});
  if(!j.routes||!j.routes[0])throw new Error("noroute");
- const rt=j.routes[0];const v={d:rt.duration,m:rt.distance,c:rt.geometry.coordinates.map(([lo,la])=>[+la.toFixed(4),+lo.toFixed(4)])};
- ROUTES[key]=v;saveRoutes();return v;}
+ const rt=j.routes[0];ROUTES[key]={d:rt.duration,m:rt.distance,p:rt.geometry};saveRoutes();
+ return{d:rt.duration,m:rt.distance,c:decPoly(rt.geometry)};}
 let routeRun=0;
 async function showRoads(){
  const run=++routeRun;const stat=$("#routeStat"),btn=$("#roadsBtn");
@@ -996,7 +999,7 @@ async function showRoads(){
  for(const r of rs){
   if(run!==routeRun)return;stat.textContent=`Routing ${ok+fail+1} of ${rs.length}…`;
   try{const v=await routeTo(g,r);if(run!==routeRun)return;
-   const pl=L.polyline(v.c,{color:getComputedStyle(document.documentElement).getPropertyValue("--accent"),weight:3.5,opacity:.85});
+   const pl=L.polyline(v.c,{color:getComputedStyle(document.documentElement).getPropertyValue("--accent"),weight:3.5,opacity:.85,smoothFactor:1.5});
    pl.bindTooltip(`<span class="rtip">${r.name}</span> · ${fmtDur(v.d)} · ${Math.round(v.m/1609)} mi`,{sticky:true});
    pl.on("mouseover",()=>pl.setStyle({weight:6,opacity:1})).on("mouseout",()=>pl.setStyle({weight:3.5,opacity:.85}));
    pl.addTo(RLAYER);v.c.forEach(p=>pts.push(p));r._route=v;ok++;}
