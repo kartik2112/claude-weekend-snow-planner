@@ -759,7 +759,7 @@ function dealHTML(x){
 function renderDeals(){
  if(!["all","advance","lesson"].includes(S.dealType))S.dealType="all";
  if(!D){$("#dealswrap").innerHTML='<div class="card muted">Loading deals…</div>';getJ("data/deals.json").then(j=>{D=j;renderDeals();}).catch(()=>{$("#dealswrap").innerHTML='<div class="err">Couldn’t load the deals list. Reload to try again.</div>';});return;}
- const core=["dodge","bear","china","mthigh","sierra","shasta","palisades","northstar","heavenly","kirkwood","mammoth","parkcity","snowbird","deervalley","vail","breck","aspen"];
+ const core=["dodge","bear","china","mthigh","sierra","shasta","palisades","northstar","heavenly","sugarbowl","boreal","kirkwood","mammoth","parkcity","snowbird","deervalley","vail","breck","aspen"];
  const used=core.filter(id=>D.deals.some(x=>live(x)&&x.resorts.includes(id)&&!dealCovered(x)));
  const dRes=S.dealRes.filter(id=>used.includes(id));
  const covered=D.deals.filter(x=>live(x)&&dealCovered(x));

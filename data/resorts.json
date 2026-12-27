@@ -425,6 +425,70 @@
    "openEst": false
   },
   {
+   "id": "sugarbowl",
+   "name": "Sugar Bowl",
+   "st": "CA",
+   "group": "tahoe",
+   "pass": "none",
+   "drive": "3h 20m",
+   "mi": 195,
+   "summit": 8383,
+   "vert": 1500,
+   "site": "https://www.sugarbowl.com/",
+   "tickets": "https://www.sugarbowl.com/tickets",
+   "price": {
+    "wk": 205,
+    "hol": 249,
+    "win": 249,
+    "conf": "range",
+    "note": "26/27 adult: Saturday and holiday online from $164, window $249; Sun–Fri online from $99, window $189 ($89 midweek online deal). Priced by date, up to 50% off when bought early. Multi-day packs from $99/day"
+   },
+   "rental": {
+    "wk": 85,
+    "conf": "est"
+   },
+   "lat": 39.3026,
+   "lon": -120.3329,
+   "elev": 2330,
+   "begNote": "No beginner-only lift ticket. First Time Ski & Ride Pack (lesson, rental and lift) starts at $99",
+   "sio": true,
+   "open": "2026-11-27",
+   "close": "2027-04-11",
+   "openEst": false
+  },
+  {
+   "id": "boreal",
+   "name": "Boreal",
+   "st": "CA",
+   "group": "tahoe",
+   "pass": "none",
+   "drive": "3h 15m",
+   "mi": 193,
+   "summit": 7700,
+   "vert": 500,
+   "site": "https://www.rideboreal.com/",
+   "tickets": "https://www.rideboreal.com/day-access/tickets/go-time-lift-tickets/",
+   "price": {
+    "wk": 75,
+    "hol": 75,
+    "conf": "est",
+    "note": "Go-Time tickets are online only, priced by date and start time, and get cheaper later in the day. Last season $55–$75 day, $45–$55 night. iRide 4-pack $279 ($70/day, no blackouts). $35 tickets on Play Forever Fridays"
+   },
+   "rental": {
+    "wk": 55,
+    "conf": "est"
+   },
+   "lat": 39.3363,
+   "lon": -120.3495,
+   "elev": 2270,
+   "begNote": "No beginner-only lift ticket listed. Small hill (500 ft vertical) with a big terrain-park focus and Woodward's indoor Bunker",
+   "sio": false,
+   "open": "2026-11-20",
+   "close": "2027-04-11",
+   "openEst": false,
+   "night": "Nightly until 8pm on Accelerator and Castle Peak. Night Pass $259"
+  },
+  {
    "id": "timberline",
    "name": "Timberline",
    "st": "OR",

@@ -4,7 +4,7 @@ A weekend ski and snowboard planner for **Cali Pass** holders (home resort: Dodg
 
 - **Cali Pass, unlimited:** Dodge Ridge, Bear Valley, China Peak, Mountain High
 - **Powder Alliance:** Sierra-at-Tahoe and Mt. Shasta Ski Park (drivable), plus 12 fly-to partners
-- **Tahoe add-ons, paid:** Palisades Tahoe, Northstar, Heavenly
+- **Tahoe add-ons, paid:** Palisades Tahoe, Northstar, Heavenly, Sugar Bowl, Boreal (night skiing)
 - **Destination trips, paid:** Mammoth, Park City, Snowbird, Deer Valley, Vail, Breckenridge, Aspen Snowmass
 - **Epic Pass mode:** all 44 North American Epic Pass resorts (37 Vail-owned plus Telluride and the 6 Resorts of the Canadian Rockies), shown only when "I have an Epic Pass" is on
 
@@ -21,7 +21,7 @@ A weekend ski and snowboard planner for **Cali Pass** holders (home resort: Dodg
 - A Cali Pass break-even calculator ("Pass value" tab): pass cost, day-ticket prices, Dodge Ridge and Bear Valley multi-day packs, and your planned days
 - Live forecasts are fetched only for resort groups that are open, cached for 30 minutes
 - A ski-in/ski-out filter
-- An **Events & après** switch (List view, off by default): après-ski parties, live music, festivals and competitions for the weekend appear under each resort's cell, with the full list in the resort drawer. Covers the 16 California, Tahoe and destination resorts. Dashed items marked *est.* aren't posted for 26/27 yet and are projected from last season.
+- An **Events & après** switch (List view, off by default): après-ski parties, live music, festivals and competitions for the weekend appear under each resort's cell, with the full list in the resort drawer. Covers the 18 California, Tahoe and destination resorts. Dashed items marked *est.* aren't posted for 26/27 yet and are projected from last season.
 - Switches for "I have a Cali Pass", high/low temperatures, and °F/°C
 
 ## Data
@@ -33,6 +33,6 @@ A weekend ski and snowboard planner for **Cali Pass** holders (home resort: Dodg
 | `data/events.json` | Events, après and live music by resort (dated, ranges, or weekly) | Checked Nov 19, 2026 from each resort's events calendar |
 | `data/forecast.json` | Fallback forecast, used only if the live Open-Meteo request fails | Snapshot |
 
-Prices are adult single-day weekend rates. Palisades, Northstar and Heavenly price by date, so the planner shows a typical advance-online price; window rates run higher.
+Prices are adult single-day weekend rates. Palisades, Northstar, Heavenly, Sugar Bowl and Boreal price by date, so the planner shows a typical advance-online price; window rates run higher.
 
 Built with Claude.
